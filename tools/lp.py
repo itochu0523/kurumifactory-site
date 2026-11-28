@@ -39,12 +39,22 @@ def table(sec):
     return f'<h3>{escape(sec["title"])}</h3><table class="compare sum">' + "".join(rows) + "</table>"
 
 
-def cta(app):
-    return f"""<div class="cta">
+def shot(name, alt=""):
+    """端末の枠つきの画面（assets/img/hunting/<name>.webp）"""
+    return (f'<div class="phone"><img src="/assets/img/hunting/{name}.webp" width="640" height="1391" '
+            f'loading="lazy" decoding="async" alt="{alt}"></div>')
+
+
+def cta(app, screen="home"):
+    return f"""<div class="cta cta-band band">
+<div class="cta-body">
+<span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">{app}</span>
 <p class="cta-title">続きは「{app}」で</p>
 <p>狩猟免許 {C['hunter']}問・猟銃講習 {C['gun']}問・まとめ {C['summary_items']}項目。<br>まずは無料で。全部使うなら<b>買い切り ¥800</b>（月額・広告なし）。</p>
-<div class="stores"><span class="store" aria-disabled="true">App Store（近日公開）</span><span class="store" aria-disabled="true">Google Play（近日公開）</span></div>
+<div class="stores"><span class="store" aria-disabled="true"><span class="s-txt"><small>近日公開</small>App Store</span></span><span class="store" aria-disabled="true"><span class="s-txt"><small>準備中</small>Google Play</span></span></div>
 <p><a class="btn" href="/hunting/">アプリのくわしい紹介を見る</a></p>
+</div>
+{shot(screen, app + "の画面")}
 </div>"""
 
 
@@ -126,6 +136,9 @@ def hub_panels():
     return f'<div class="panels">{cards}</div>'
 
 
+SHOTS = {'trap': 'quiz_trap', 'net': 'quiz_net', 'gun1': 'quiz_gun1', 'koushu': 'stats', 'numbers': 'summary', 'species': 'summary'}  # ヒーローに出す画面
+
+
 def pages(app):
     out = {}
     for x in LPS:
@@ -133,7 +146,7 @@ def pages(app):
         sums = "".join(f'<div class="panel">{table(DATA["summary"][k])}</div>' for k in x["sums"])
         out[x["path"]] = (x["title"], x["desc"], f"""
 {rail(x["path"])}
-<section class="panel hero">
+<section class="panel hero hero-split"><div>
 <span class="badge">{x["icon"]} {escape(x["short"])}</span>
 <h1>{escape(x["h1"])}</h1>
 <p class="lead">{x["lead"]}</p>
@@ -143,6 +156,8 @@ def pages(app):
 <div class="tile"><b>3<small>問</small></b><span>無料の例題</span></div>
 <div class="tile"><b>¥800</b><span>買い切り・広告なし</span></div>
 </div>
+</div>
+{shot(SHOTS[x["sample"]], x["short"] + "の問題の画面")}
 </section>
 <div class="panels two">
 <section class="panel"><h2>こんな悩みに</h2><ul class="checks">{pain}</ul></section>
@@ -151,7 +166,7 @@ def pages(app):
 {sums}
 <h2 class="sec">まずは解いてみよう</h2>
 <div class="quizzes">{quiz(DATA["samples"][x["sample"]])}</div>
-{cta(app)}
+{cta(app, "home")}
 {pager(x["path"])}
 <p class="muted small">本ページとアプリの問題は、法令・公的資料をもとに独自に作成したもので、公式の試験問題ではありません。法令は改正されることがあるため、受験・申請の前に都道府県・警察署の最新情報をご確認ください。</p>
 """)

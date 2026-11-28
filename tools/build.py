@@ -30,14 +30,34 @@ def news_list(items):
     return '<ul class="news">' + "".join(rows) + "</ul>"
 
 
+# ページごとの共有画像（SNS・チャットに貼ったときの絵）。無いページはアプリ紹介の絵
+OG = {"/": "og-hunting.png", "/hunting/": "og-hunting.png"}
+
+
+def phone(name, cls="", alt=""):
+    """端末の枠つきの画面（assets/img/hunting/<name>.webp、640x1391）"""
+    return (f'<div class="phone {cls}"><img src="/assets/img/hunting/{name}.webp" width="640" height="1391" '
+            f'loading="lazy" decoding="async" alt="{alt}"></div>')
+
+
+STORES = ('<div class="stores"><span class="store" aria-disabled="true"><span class="s-txt"><small>近日公開</small>App Store</span></span>'
+          '<span class="store" aria-disabled="true"><span class="s-txt"><small>準備中</small>Google Play</span></span></div>')
+
+
 def layout(title, desc, body, path):
     t = f"{title}｜{BRAND}" if title != BRAND else BRAND
+    band = ""
+    if body.startswith("<!--BAND-->"):
+        band, body = body[len("<!--BAND-->"):].split("<!--/BAND-->", 1)
+        band = f'<section class="band">{band}</section>'
+    og = OG.get(path, "og-hunting.png")
     return f"""<!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://kurumifactory.com{path}"><meta property="og:type" content="website">
+<meta property="og:image" content="https://kurumifactory.com/assets/img/{og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -47,6 +67,7 @@ def layout(title, desc, body, path):
 <header><div class="wrap"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">{BRAND}</a>
 <div class="head-right"><nav><a href="/hunting/">狩猟アプリ</a><a href="/news/">更新情報</a><a href="/support/">サポート</a></nav>
 <button id="theme-btn" class="theme-btn" type="button"><span class="icon">🌓</span><span class="label">自動</span></button></div></div></header>
+{band}
 <main><div class="wrap">
 {body}
 </div></main>
@@ -57,64 +78,119 @@ def layout(title, desc, body, path):
 
 
 PAGES = {
-"/": ("Kurumi Factory", "毎日の「やりたい」を支える、小さくて使いやすいアプリをつくっています。", f"""
-<h1>小さくて、ちゃんと使えるアプリを。</h1>
-<p class="lead">Kurumi Factory は、自分が毎日使いたいと思えるアプリだけをつくる個人の工房です。</p>
-<h2>アプリ</h2>
-<div class="grid">
-<a class="card" href="/hunting/" style="text-decoration:none;color:inherit">
-<span class="badge">準備中</span><h3>{APP}</h3>
-<p><b>{APP_DESC}</b></p>
-<p class="muted">狩猟免許600問・猟銃講習759問。ひっかけと数字のまとめ、合格予想の分析、取得までの手続きと期限の通知まで。</p></a>
+"/": ("Kurumi Factory", "毎日の「やりたい」を支える、小さくて使いやすいアプリをつくっています。", f"""<!--BAND-->
+<div class="wrap home-hero">
+<span class="eyebrow">KURUMI FACTORY</span>
+<h1>小さくて、<br><em>ちゃんと使える</em>アプリを。</h1>
+<p class="lead">自分が毎日使いたいと思えるものだけを、ひとつずつ丁寧につくる個人の工房です。<br>広告なし・登録なし・データは端末の中だけ。</p>
 </div>
-<h2>更新情報</h2>
+<!--/BAND-->
+<h2 class="section-title">アプリ</h2>
+<p class="section-lead">いま公開に向けて準備しているアプリです。</p>
+<a class="app-show band" href="/hunting/">
+<div class="a-body">
+<span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">App Store 審査中</span>
+<h3>{APP}</h3>
+<p class="a-sub">{APP_DESC}</p>
+<p>狩猟免許600問・猟銃講習759問。取得までの24の手順と書類・費用・期限をロードマップで。ひっかけの数字のまとめと、合格予想の分析も。</p>
+<span class="go">くわしく見る →</span>
+</div>
+<div class="a-phones">{phone("steps", "back", "取得ロードマップの画面")}{phone("home", "front", "ホーム画面")}</div>
+</a>
+<h2 class="section-title">つくり方の約束</h2>
+<div class="minis">
+<div class="mini"><span class="ico">🔒</span><b>データは端末の中だけ</b><p>アカウント登録なし。学習記録や設定を外へ送りません。</p></div>
+<div class="mini"><span class="ico">🚫</span><b>広告・サブスクなし</b><p>有料の機能は買い切り。月額料金はありません。</p></div>
+<div class="mini"><span class="ico">📜</span><b>根拠を示す</b><p>内容のもとにした法令や公的資料を、画面に表示します。</p></div>
+<div class="mini"><span class="ico">✉️</span><b>きちんとお返事</b><p>お問い合わせには、通常3営業日以内にお返事します。</p></div>
+</div>
+<h2 class="section-title">更新情報</h2>
 {news_list(NEWS[:3])}
 <p><a href="/news/">すべての更新情報 →</a></p>
-<h2>お問い合わせ</h2>
+<h2 class="section-title">お問い合わせ</h2>
 <p>ご質問・不具合のご報告は <a href="/support/">サポート</a> からどうぞ。</p>
 """),
 "/hunting/": (APP, "狩猟免許試験と猟銃等講習会の考査対策アプリ。狩猟免許600問・猟銃講習759問、ひっかけと数字のまとめ、合格予想の分析、取得までの手続きと期限の通知まで。", f"""
+<!--BAND-->
+<div class="wrap hero">
+<div class="hero-text">
+<span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">{APP}｜{APP_DESC}</span>
+<h1>狩猟免許、<br><em>取るまで迷わない。</em></h1>
+<p class="lead">試験の勉強から、猟銃の所持許可・狩猟者登録の手続きまで。<br>「何を覚えるか」と「いつまでに何をするか」を、このアプリひとつで。</p>
+{STORES}
+<p class="muted">iPhone・iPad 版は App Store の審査中です。公開したら<a href="/news/">更新情報</a>でお知らせします。</p>
+<div class="hero-stats">
+<div><b>600<small>問</small></b><span>狩猟免許（3択）</span></div>
+<div><b>759<small>問</small></b><span>猟銃講習（○×）</span></div>
+<div><b>210<small>項目</small></b><span>体系まとめ</span></div>
+<div><b>24<small>手順</small></b><span>取得ロードマップ</span></div>
+</div>
+</div>
+<div class="hero-phones">{phone("steps", "back", "取得ロードマップの画面")}{phone("home", "front", "ホーム画面。次にやることと進み具合")}</div>
+</div>
+<!--/BAND-->
 {rail("/hunting/")}
-<span class="badge">iPhone・iPad・Android 準備中</span>
-<h1>{APP}</h1>
-<p><b>{APP_DESC}</b></p>
-<p class="lead">「何を覚えればいいか」から「いつまでに何をするか」まで。<br>狩猟免許と猟銃の取得を、このアプリひとつで。</p>
-<div class="stores">
-<span class="store" aria-disabled="true">App Store（近日公開）</span>
-<span class="store" aria-disabled="true">Google Play（近日公開）</span>
-</div>
-<p class="muted">公開したら、このページと<a href="/news/">更新情報</a>でお知らせします。</p>
 
-<div class="stats">
-<div class="stat"><b>600問</b><span>狩猟免許（3択）</span></div>
-<div class="stat"><b>759問</b><span>猟銃講習（○×）</span></div>
-<div class="stat"><b>210項目</b><span>体系まとめ（7章）</span></div>
-<div class="stat"><b>24手順</b><span>取得ロードマップ</span></div>
-</div>
-
-<h2>こんな方に</h2>
+<h2 class="section-title">こんな方に</h2>
 <ul class="checks">
 <li>狩猟免許（わな猟・網猟・第一種／第二種銃猟）の試験を受ける方</li>
 <li>猟銃等講習会（初心者講習）の考査を受ける方</li>
 <li>免許の申請から猟銃の所持許可、狩猟者登録までの流れと期限を整理したい方</li>
 </ul>
 
-<h2>できること</h2>
-<div class="grid">
-<div class="card"><h3>✍️ 狩猟免許の問題 600問</h3><p class="muted">法令・猟具・鳥獣・保護管理・安全を分野別に。持っている免許の種類に合わせて出題します。</p></div>
-<div class="card"><h3>🎯 猟銃講習の問題 759問</h3><p class="muted">猟銃等講習会の考査に向けた ○× 演習。本番と同じ50問・60分の模擬考査も。</p></div>
-<div class="card"><h3>⚠️ ひっかけ・数字に強くなる</h3><p class="muted">「30日と14日」「3年・10年・20年」など、間違えやすい数字を並べて比べる章と、ひっかけ問題を多数収録。</p></div>
-<div class="card"><h3>📘 体系まとめ</h3><p class="muted">覚えれば取れる要点を分野ごとに整理。「隠して覚える」で答えを伏せて暗記チェック。覚えた項目には印が付きます。</p></div>
-<div class="card"><h3>📈 分析とグラフ</h3><p class="muted">合格予想・毎日の学習量・正答率の推移・分野ごとの正答率・苦手な論点ランキング。苦手だけをまとめて解き直せます。</p></div>
-<div class="card"><h3>🗓 取得ロードマップ</h3><p class="muted">免許 → 所持許可 → 狩猟者登録までの24の手順。用意する書類と費用の目安をチェックでき、県や警察署で求められた書類は自分で足せます。日付を入れると法令どおりに期限を計算し、30日前・7日前・当日に通知します。</p></div>
-<div class="card"><h3>📜 すべての問題に根拠</h3><p class="muted">各問題に、もとにした条文（例: 鳥獣法 第40条）や公的資料を表示。条文と自動で照らし合わせて確認しています。</p></div>
-<div class="card"><h3>📴 オフライン・アカウント不要</h3><p class="muted">山の中でも勉強できます。登録不要で、学習記録は端末の中だけに保存します。</p></div>
+<h2 class="section-title">できること</h2>
+<div class="features">
+<section class="feature">
+<div><span class="f-kicker">取得ロードマップ・無料</span>
+<h3>免許から狩猟者登録まで、<br>24の手順を順番に。</h3>
+<p>狩猟免許 → 銃の所持許可 → 狩猟者登録 → 猟期。やることが多く、順番も期限もわかりにくい手続きを一本の道にしました。</p>
+<ul><li>ホームに「次にやること」を大きく表示</li><li>手順ごとに窓口・費用の目安・コツ・根拠の条文</li><li>受ける免許を選ぶと、あなたに必要な手順だけに</li></ul></div>
+<div class="f-shot">{phone("steps", "", "取得ロードマップの画面")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">書類のチェック</span>
+<h3>用意する書類を、<br>チェックで管理。</h3>
+<p>診断書・住民票・写真など、手順ごとに必要な書類をそろえた順にチェック。時間のかかる書類には「早めに」の印が付きます。</p>
+<ul><li>都道府県や警察署で求められた書類は、自分で足せる</li><li>そろった数がひと目でわかる</li></ul></div>
+<div class="f-shot">{phone("step", "", "手順の詳しい画面と書類のチェック")}</div>
+</section>
+<section class="feature">
+<div><span class="f-kicker">費用と期限</span>
+<h3>手数料・狩猟税の目安と、<br>期限の通知。</h3>
+<p>受験料・許可の手数料・狩猟税などの目安を一覧に。試験日や許可の日を入れると、法令どおりに期限を計算します。</p>
+<ul><li>30日前・7日前・当日に通知</li><li>計算のもとにした条文を表示</li></ul></div>
+<div class="f-shot">{phone("money", "", "費用と期限の画面")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">問題演習</span>
+<h3>狩猟免許600問・<br>猟銃講習759問。</h3>
+<p>法令・猟具・鳥獣・保護管理・安全を分野別に。受ける免許に合わせて出題し、すべての問題に、もとにした条文や公的資料を表示します。</p>
+<ul><li>模擬試験と、本番と同じ50問・60分の模擬考査</li><li>間違えた問題・苦手な問題だけを解き直し</li></ul></div>
+<div class="f-shot">{phone("quiz", "", "問題と解説、根拠の条文")}</div>
+</section>
+<section class="feature">
+<div><span class="f-kicker">体系まとめ・210項目</span>
+<h3>まぎらわしい数字を、<br>並べて覚える。</h3>
+<p>「30日と14日」「3年・10年・20年」。試験でねらわれる数字を並べて比べる章と、ひっかけ注意つきの要点まとめ。答えを隠して暗記チェックもできます。</p></div>
+<div class="f-shot">{phone("summary", "", "まぎらわしい数字のまとめ")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">分析とグラフ</span>
+<h3>合格予想と、<br>苦手がわかる。</h3>
+<p>合格予想、毎日の学習量、正答率の推移、分野ごとの正答率。苦手な論点のランキングから、そこだけをまとめて解き直せます。</p></div>
+<div class="f-shot">{phone("stats", "", "学習の分析とグラフ")}</div>
+</section>
+</div>
+<div class="minis">
+<div class="mini"><span class="ico">📜</span><b>すべての問題に根拠</b><p>条文（例: 鳥獣法 第40条）や公的資料を表示。条文と自動で照らし合わせて確認しています。</p></div>
+<div class="mini"><span class="ico">📴</span><b>オフラインで使える</b><p>電波のない山の中でも勉強できます。</p></div>
+<div class="mini"><span class="ico">🔒</span><b>登録不要</b><p>アカウントは要りません。記録は端末の中だけに保存します。</p></div>
 </div>
 
-<h2>試験別の対策（例題つき）</h2>
+<h2 class="section-title">試験別の対策（例題つき）</h2>
 {hub_panels()}
 
-<h2>無料版と有料版</h2>
+<h2 class="section-title">無料版と有料版</h2>
 <p>まずは無料でお試しいただけます。気に入っていただけたら、買い切りですべての機能が使えます。<b>月額料金（サブスクリプション）や広告はありません。</b></p>
 <table class="compare">
 <thead><tr><th></th><th>無料</th><th>すべて使える（買い切り ¥800）</th></tr></thead>
@@ -129,7 +205,7 @@ PAGES = {
 </table>
 <p class="muted">購入は App Store / Google Play を通して行います。機種変更や再インストールのあとは、アプリの「購入を復元する」で、もう一度お支払いせずに使えます。</p>
 
-<h2>サポートについて</h2>
+<h2 class="section-title">サポートについて</h2>
 <p>個人で作っているアプリだからこそ、一人ひとりのお問い合わせにきちんとお返事します。</p>
 <ul class="checks">
 <li><b>メールでのお問い合わせ</b>に、通常3営業日以内にお返事します（<a href="mailto:{MAIL}">{MAIL}</a>）</li>
@@ -139,7 +215,7 @@ PAGES = {
 <li>よくある質問は<a href="/support/">サポートページ</a>にまとめています</li>
 </ul>
 
-<h2>もとにしている公的な情報</h2>
+<h2 class="section-title">もとにしている公的な情報</h2>
 <p class="muted">問題と解説は、次のような法令・公的資料をもとに、独自の文章で作成しています。</p>
 <ul class="links">
 <li><a href="https://laws.e-gov.go.jp/" rel="noopener">e-Gov 法令検索</a>（鳥獣保護管理法・銃刀法・火薬類取締法など）</li>
@@ -148,11 +224,11 @@ PAGES = {
 <li><a href="https://www.npa.go.jp/laws/notification/seian/hoan/hoantsutatu2/20_ryojyukousa.pdf" rel="noopener">警察庁「猟銃等講習会における考査の運用要領」</a></li>
 </ul>
 
-<h2>ご注意</h2>
+<h2 class="section-title">ご注意</h2>
 <p class="muted">本アプリは公式の試験問題ではありません。試験の合格や許可の取得を保証するものではありません。法令は改正されることがあるため、受験・申請の前に必ず各都道府県・警察署の最新情報をご確認ください。</p>
 <p class="muted"><a href="/privacy/">プライバシーポリシー</a>　<a href="/terms/">利用規約</a></p>
 
-<h2>このアプリの更新情報</h2>
+<h2 class="section-title">このアプリの更新情報</h2>
 {news_list([n for n in NEWS if n[2] in ("", APP)][:5])}
 <p><a href="/news/">すべての更新情報 →</a></p>
 {pager("/hunting/")}

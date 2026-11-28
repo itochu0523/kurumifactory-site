@@ -104,3 +104,91 @@ nav a{margin:0 16px 0 0;font-size:15px;line-height:44px}
 .article{padding:28px}.article h1{font-size:26px}.article h2{font-size:20px;margin:28px 0 8px}
 .article p{margin:12px 0}
 blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid var(--accent2);background:var(--bg);border-radius:0 12px 12px 0}
+/* ===== 2026-11-29 見た目の刷新: アプリと同じ「墨色＋黄色」の帯・端末の画面・機能の紹介 ===== */
+:root{--ink:#16181d;--ink2:#20232a;--yellow:#ffc21a;--on-ink:#f4f5f7;--on-ink-sub:#aab0ba}
+.band{position:relative;overflow:hidden;background:var(--ink);color:var(--on-ink)}
+.band::before{content:"";position:absolute;inset:-40% -20% auto 45%;height:120%;background:radial-gradient(closest-side,rgba(255,194,26,.28),transparent 70%);pointer-events:none}
+.band .wrap{position:relative;max-width:1080px}
+.band a{color:var(--yellow)}
+.band .muted,.band .lead{color:var(--on-ink-sub)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding-top:64px}
+.hero-text{padding-bottom:64px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--yellow);font-size:15px;letter-spacing:.04em}
+.eyebrow img{width:44px;height:44px;flex:none;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.hero h1{font-size:46px;line-height:1.25;margin:16px 0 14px;letter-spacing:.01em;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .lead{font-size:17px;max-width:34em}
+.hero .stores{margin:24px 0 10px}
+.band .store{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:var(--on-ink)}
+.store .s-ico{font-size:20px;line-height:1}.store small{display:block;font-size:11px;font-weight:600;color:var(--on-ink-sub);line-height:1.2}
+.store span.s-txt{display:flex;flex-direction:column;line-height:1.25}
+.hero-phones{position:relative;height:520px;align-self:end}
+.phone{position:absolute;width:236px;border-radius:38px;padding:7px;background:#3a3f47;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone img{display:block;width:100%;height:auto;border-radius:31px;background:#fff}
+.hero-phones .phone.back{right:0;top:0}
+.hero-phones .phone.front{right:200px;top:70px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:26px}
+.hero-stats div b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:var(--on-ink);font-variant-numeric:tabular-nums}
+.hero-stats div b small{font-size:15px;margin-left:2px}
+.hero-stats div span{font-size:13px;color:var(--on-ink-sub)}
+@media (max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:40px}
+.hero-stats{gap:16px 22px}.hero-stats div b{font-size:26px}
+.hero h1{font-size:34px}
+.hero-text{padding-bottom:8px}
+.hero-phones{height:400px}
+.hero-phones .phone{width:180px;border-radius:30px;padding:6px}.hero-phones .phone img{border-radius:24px}
+.hero-phones .phone.back{right:calc(50% - 190px)}.hero-phones .phone.front{right:calc(50% - 10px);top:50px}
+}
+/* 機能の紹介: 文章と画面を交互に */
+.features{margin:8px 0 24px}
+.feature{display:grid;grid-template-columns:1fr 230px;gap:48px;align-items:center;padding:44px 0;border-bottom:1px solid var(--line)}
+.feature:last-child{border-bottom:0}
+.feature.rev{grid-template-columns:230px 1fr}.feature.rev .f-shot{order:-1}
+.f-kicker{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--accent2)}
+.feature h3{font-size:25px;line-height:1.4;margin:6px 0 10px}
+.feature p{color:var(--sub);margin:0 0 10px}
+.feature ul{margin:10px 0 0;padding-left:0;list-style:none}
+.feature li{position:relative;padding-left:22px;margin:6px 0;font-size:15px}
+.feature li::before{content:"";position:absolute;left:4px;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--accent2)}
+.f-shot .phone{position:relative;width:216px;margin:0 auto;box-shadow:0 18px 40px rgba(20,24,30,.22)}
+@media (max-width:700px){.feature,.feature.rev{grid-template-columns:1fr;gap:20px;padding:32px 0}.feature.rev .f-shot{order:0}.f-shot .phone{width:220px}.feature h3{font-size:22px}}
+/* 小さな特長（アイコン付き） */
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mini b{display:block;margin:6px 0 2px}.mini .ico{font-size:24px}.mini p{margin:0;color:var(--sub);font-size:14px}
+/* 購入の入り口（帯） */
+.cta-band{border-radius:24px;margin:36px 0;padding:34px 34px 0;display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:end;text-align:left}
+.cta-band .cta-body{padding-bottom:34px}
+.cta-band .cta-title{font-size:24px;font-weight:900;margin:12px 0 8px;color:var(--on-ink)}
+.cta-band p{color:var(--on-ink-sub)}.cta-band b{color:var(--on-ink)}
+.cta-band .btn{background:var(--yellow);color:#1b1d22}
+.cta-band .stores{justify-content:flex-start}
+.cta-band .phone{position:relative;width:200px;border-radius:30px 30px 0 0;padding:6px 6px 0;height:300px;overflow:hidden}
+.cta-band .phone img{border-radius:24px 24px 0 0}
+@media (max-width:640px){.cta-band{grid-template-columns:1fr;padding:26px 22px 0}.cta-band .cta-body{padding-bottom:0}.cta-band .phone{margin:0 auto;height:230px;width:180px}}
+/* 対策ページのヒーロー（画面つき） */
+.panel.hero-split{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:start}
+.panel.hero-split .phone{position:relative;width:200px;border-radius:30px;padding:6px;box-shadow:0 14px 30px rgba(20,24,30,.2)}
+.panel.hero-split .phone img{border-radius:24px}
+@media (max-width:700px){.panel.hero-split{grid-template-columns:1fr}.panel.hero-split .phone{width:170px;margin:4px auto 0}}
+/* トップページ: アプリの紹介 */
+.app-show{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;border-radius:24px;padding:36px 36px 0;margin:20px 0 8px;text-decoration:none}
+.app-show .a-body{padding-bottom:36px}
+.app-show h3{font-size:30px;margin:14px 0 4px;color:var(--on-ink)}
+.app-show .a-sub{font-weight:800;color:var(--yellow);margin:0 0 10px}
+.app-show p{color:var(--on-ink-sub)}
+.app-show .a-phones{position:relative;height:330px}
+.app-show .phone{width:180px;border-radius:30px 30px 0 0;padding:6px 6px 0;height:330px;overflow:hidden}
+.app-show .phone img{border-radius:24px 24px 0 0}
+.app-show .phone.back{right:0;top:0}.app-show .phone.front{right:150px;top:40px}
+.app-show .go{display:inline-block;margin-top:8px;font-weight:800;color:var(--yellow)}
+.app-show:hover .go{text-decoration:underline}
+@media (max-width:700px){.app-show{grid-template-columns:1fr;padding:26px 22px 0}.app-show .a-body{padding-bottom:0}.app-show .a-phones{height:260px}.app-show .phone{width:150px;height:260px}.app-show .phone.back{right:calc(50% - 160px)}.app-show .phone.front{right:calc(50% - 20px);top:30px}}
+.home-hero{padding-top:72px;padding-bottom:64px}
+.home-hero h1{font-size:44px;line-height:1.3;margin:12px 0 14px;font-weight:900}
+.home-hero h1 em{font-style:normal;color:var(--yellow)}
+@media (max-width:640px){.home-hero{padding-top:44px;padding-bottom:40px}.home-hero h1{font-size:31px}}
+.section-title{font-size:26px;margin:52px 0 6px;font-weight:900}
+.section-lead{color:var(--sub);margin:0 0 8px}
+main.flush{padding-top:0}
