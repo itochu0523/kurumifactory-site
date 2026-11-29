@@ -44,6 +44,11 @@ STORES = ('<div class="stores"><span class="store" aria-disabled="true"><span cl
           '<span class="store" aria-disabled="true"><span class="s-txt"><small>準備中</small>Google Play</span></span></div>')
 
 
+# CSS を変えたら URL も変わるように（古い見た目が残らないよう、中身の指紋を付ける）
+import hashlib
+CSS_V = hashlib.md5((ROOT / "assets" / "site.css").read_bytes()).hexdigest()[:8]
+
+
 def layout(title, desc, body, path):
     t = f"{title}｜{BRAND}" if title != BRAND else BRAND
     band = ""
@@ -60,7 +65,7 @@ def layout(title, desc, body, path):
 <meta property="og:image" content="https://kurumifactory.com/assets/img/{og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script src="/assets/theme.js"></script>
 <script src="/assets/pager.js" defer></script>
 </head><body>

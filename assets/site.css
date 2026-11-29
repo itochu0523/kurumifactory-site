@@ -192,3 +192,26 @@ blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid var(--accent2);
 .section-title{font-size:26px;margin:52px 0 6px;font-weight:900}
 .section-lead{color:var(--sub);margin:0 0 8px}
 main.flush{padding-top:0}
+/* PC: ヘッダー・帯・本文・フッターの幅と左端をそろえる（2026-11-29） */
+.wrap,.band .wrap{max-width:1080px;padding-left:32px;padding-right:32px}
+main .wrap>p,main .wrap>ul,main .wrap>details,main .wrap>.lead{max-width:780px}
+@media (min-width:900px){
+.rail{flex-wrap:wrap;overflow:visible;justify-content:flex-start;margin-top:-16px}
+.hero{grid-template-columns:1fr 480px;gap:40px}
+.hero-phones{height:540px}
+.hero-phones .phone{width:240px}
+.hero-phones .phone.back{right:0;top:0}
+.hero-phones .phone.front{right:200px;top:64px}
+.feature{grid-template-columns:1fr 260px;gap:72px;padding:56px 0}
+.feature.rev{grid-template-columns:260px 1fr}
+.feature>div:first-child{max-width:560px}
+.feature.rev>div:first-child{justify-self:end}
+.f-shot .phone{width:240px}
+}
+@media (max-width:560px){.wrap,.band .wrap{padding-left:20px;padding-right:20px}}
+@media (min-width:900px){
+.hero-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0 32px}
+.rail{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.rail-item{justify-content:center;padding:9px 6px;font-size:13px;min-width:0}
+}
+@media (min-width:900px){.rail{display:flex;flex-wrap:nowrap}.rail-item{flex:1 1 auto;padding:9px 8px}}
