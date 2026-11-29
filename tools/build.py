@@ -12,7 +12,7 @@ UPDATED = "2026年11月30日"
 # アクセス計測（Cookie なし・自前。管理画面は伊藤さんのみ）。空なら計測を入れない。
 # ローカル確認は KF_STATS=http://localhost:8787 python3 tools/build.py
 import os
-STATS = os.environ.get("KF_STATS", "")
+STATS = os.environ.get("KF_STATS", "https://kf-insights.kurumifactory-insights.workers.dev")
 APP = "かりべん"  # アプリ名（2026-11-23 決定）
 APP_DESC = "狩猟免許・猟銃講習の問題集"
 
