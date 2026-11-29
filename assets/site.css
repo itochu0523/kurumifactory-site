@@ -281,3 +281,13 @@ main .wrap>p,main .wrap>ul,main .wrap>details,main .wrap>.lead{max-width:780px}
 .contact .btn{white-space:nowrap}
 @media (max-width:700px){.contact{grid-template-columns:1fr;padding:26px 22px}.contact .btn{white-space:normal;text-align:center}}
 @media (max-width:640px){.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px}}
+/* note への相互リンク */
+.note-card{display:flex;align-items:center;gap:16px;margin:28px 0 0;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);text-decoration:none;transition:transform .12s,border-color .12s}
+.note-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.note-logo{flex:none;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#111;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.02em;font-family:Georgia,serif}
+.n-body{display:flex;flex-direction:column;min-width:0}.n-body small{color:var(--sub);font-weight:700;font-size:12px}.n-body b{font-size:15px;line-height:1.5}
+.n-go{margin-left:auto;color:var(--sub);font-size:18px}
+.note-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin:14px 0 8px}
+.note-item{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;font-size:14px;transition:border-color .12s}
+.note-item:hover{border-color:var(--accent)}.note-item b{font-weight:700;line-height:1.5}.note-item span{margin-left:auto;color:var(--sub)}
+.note-all{font-weight:800;text-decoration:none}

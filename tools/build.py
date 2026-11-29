@@ -2,7 +2,7 @@
 使い方: python3 tools/build.py  （ページ本文は PAGES を編集）"""
 from pathlib import Path
 
-from lp import cta, hub_panels, pager, rail, pages as lp_pages
+from lp import NOTE_HOME, cta, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
 from taiken import pages as taiken_pages
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,7 +84,7 @@ def layout(title, desc, body, path):
 <main><div class="wrap">
 {body}
 </div></main>
-<footer><div class="wrap"><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a>
+<footer><div class="wrap"><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="{NOTE_HOME}" target="_blank" rel="noopener">note</a>
 <p>&copy; 2026 {BRAND}</p></div></footer>
 </body></html>
 """
@@ -110,6 +110,7 @@ PAGES = {
 </div>
 <div class="a-phones">{phone("steps", "back", "取得ロードマップの画面")}{phone("home", "front", "ホーム画面")}</div>
 </a>
+{note_card("intro")}
 <h2 class="section-title">つくり方の約束</h2>
 <div class="minis">
 <div class="mini"><span class="ico">🔒</span><b>データは端末の中だけ</b><p>アカウント登録なし。学習記録や設定を外へ送りません。</p></div>
@@ -202,6 +203,10 @@ PAGES = {
 
 <h2 class="section-title">試験別の対策（例題つき）</h2>
 {hub_panels()}
+
+<h2 class="section-title">note でも読めます</h2>
+<p class="section-lead">試験対策のコツや、取得までの手続きを note にも書いています。</p>
+{note_list()}
 
 <h2 class="section-title">無料版と有料版</h2>
 <p>まずは無料でお試しいただけます。気に入っていただけたら、買い切りですべての機能が使えます。<b>月額料金（サブスクリプション）や広告はありません。</b></p>

@@ -136,6 +136,35 @@ def hub_panels():
     return f'<div class="panels">{cards}</div>'
 
 
+# note の記事（サイトと相互リンク）。(サンプル名 or 'intro'/'roadmap', 題, URL)
+NOTE_HOME = "https://note.com/kurumifactory"
+NOTES = [
+    ("intro", "狩猟免許の勉強アプリ「かりべん」を作りました", "https://note.com/kurumifactory/n/n50a8c9470c9b"),
+    ("roadmap", "【保存版】狩猟免許から猟銃の所持許可・狩猟者登録まで", "https://note.com/kurumifactory/n/n20b8663abfbd"),
+    ("trap", "【わな猟免許】試験対策の例題3問と勉強のコツ", "https://note.com/kurumifactory/n/n919f76f3cab1"),
+    ("net", "【網猟免許】試験対策の例題3問と勉強のコツ", "https://note.com/kurumifactory/n/n3f54ca3a6230"),
+    ("gun1", "【第一種銃猟免許】猟銃の試験対策の例題3問", "https://note.com/kurumifactory/n/n9b8ba582cea2"),
+    ("koushu", "【猟銃等講習会】初心者講習の考査対策 ○×例題3問", "https://note.com/kurumifactory/n/n627376e5bbfb"),
+    ("numbers", "【狩猟免許試験】ひっかけで狙われる「まぎらわしい数字」まとめ", "https://note.com/kurumifactory/n/nccabe3306acc"),
+    ("species", "【狩猟鳥獣】見分け方・覚え方と、間違えやすい鳥獣", "https://note.com/kurumifactory/n/n077ec1426e40"),
+]
+NOTE_OF = {k: (t, u) for k, t, u in NOTES}
+
+
+def note_card(key):
+    """対策ページの下: 同じ内容の note 記事への入り口"""
+    t, u = NOTE_OF[key]
+    return (f'<a class="note-card" href="{u}" target="_blank" rel="noopener"><span class="note-logo">note</span>'
+            f'<span class="n-body"><small>この内容は note でも読めます</small><b>{escape(t)}</b></span><span class="n-go">↗</span></a>')
+
+
+def note_list():
+    """紹介ページ: note の記事一覧"""
+    items = "".join(f'<a class="note-item" href="{u}" target="_blank" rel="noopener"><b>{escape(t)}</b><span>↗</span></a>' for _, t, u in NOTES)
+    return (f'<div class="note-list">{items}</div>'
+            f'<p><a class="note-all" href="{NOTE_HOME}" target="_blank" rel="noopener">note の Kurumi Factory をすべて見る ↗</a></p>')
+
+
 # ヒーローの見出し（2 行目は黄色）
 HEAD = {'trap': ('わな猟免許の', '試験対策'), 'net': ('網猟免許の', '試験対策'), 'gun1': ('第一種銃猟免許の', '試験対策'),
         'koushu': ('猟銃等講習会の', '考査対策'), 'numbers': ('ひっかけ注意。', 'まぎらわしい数字'), 'species': ('狩猟鳥獣の', '見分け方・覚え方')}
@@ -175,6 +204,7 @@ def pages(app):
 <h2 class="section-title" id="quiz">まずは解いてみよう</h2>
 <p class="section-lead">答えは「答えを見る」を押すと開きます。根拠の条文や公的資料つきです。</p>
 <div class="quizzes">{quiz(DATA["samples"][x["sample"]])}</div>
+{note_card(x["sample"])}
 {cta(app, "home")}
 {pager(x["path"])}
 <p class="muted small">本ページとアプリの問題は、法令・公的資料をもとに独自に作成したもので、公式の試験問題ではありません。法令は改正されることがあるため、受験・申請の前に都道府県・警察署の最新情報をご確認ください。</p>
