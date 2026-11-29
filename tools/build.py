@@ -15,6 +15,8 @@ APP_DESC = "狩猟免許・猟銃講習の問題集"
 
 # 更新情報（新しいものを上に追加する）。tag: release / update / fix / info
 NEWS = [
+    ("2026-11-29", "update", "", "サイトのデザインを新しくしました。アプリの画面と機能を、くわしくご紹介しています。"),
+    ("2026-11-29", "info", "かりべん", "iPhone・iPad 版を App Store の審査に提出しました。公開したら、ここでお知らせします。"),
     ("2026-11-19", "info", "", "公式サイトを公開しました。狩猟アプリは iPhone・iPad・Android 向けに準備中です。"),
 ]
 TAG_LABEL = {"release": "リリース", "update": "アップデート", "fix": "修正", "info": "お知らせ"}
@@ -35,9 +37,10 @@ OG = {"/": "og-hunting.png", "/hunting/": "og-hunting.png"}
 
 
 def phone(name, cls="", alt=""):
+    eager = cls in ("back", "front")  # 最初に見える画面はすぐ読む
     """端末の枠つきの画面（assets/img/hunting/<name>.webp、640x1391）"""
     return (f'<div class="phone {cls}"><img src="/assets/img/hunting/{name}.webp" width="640" height="1391" '
-            f'loading="lazy" decoding="async" alt="{alt}"></div>')
+            f'loading="{"eager" if eager else "lazy"}" decoding="async" alt="{alt}"></div>')
 
 
 STORES = ('<div class="stores"><span class="store" aria-disabled="true"><span class="s-txt"><small>近日公開</small>App Store</span></span>'
@@ -47,6 +50,11 @@ STORES = ('<div class="stores"><span class="store" aria-disabled="true"><span cl
 # CSS を変えたら URL も変わるように（古い見た目が残らないよう、中身の指紋を付ける）
 import hashlib
 CSS_V = hashlib.md5((ROOT / "assets" / "site.css").read_bytes()).hexdigest()[:8]
+
+
+def head(eyebrow, title, lead):
+    """ページ上部の帯（見出し）"""
+    return f'''<!--BAND--><div class="wrap page-head"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1><p class="lead">{lead}</p></div><!--/BAND-->'''
 
 
 def layout(title, desc, body, path):
@@ -239,14 +247,18 @@ PAGES = {
 {pager("/hunting/")}
 """),
 "/news/": ("更新情報", f"{BRAND}のアプリのリリース・アップデート・修正のお知らせ。", f"""
-<h1>更新情報</h1>
-<p class="lead">アプリのリリース、新しい機能、不具合の修正をお知らせします。</p>
-{news_list(NEWS)}
+{head("NEWS", "更新情報", "アプリのリリース、新しい機能、不具合の修正をお知らせします。")}
+<div class="doc">{news_list(NEWS)}</div>
 """),
 "/support/": ("サポート", f"{APP}のよくある質問とお問い合わせ先。", f"""
-<h1>サポート</h1>
-<p class="lead">お困りのことがあれば、まずはよくある質問をご覧ください。</p>
-<h2>よくある質問</h2>
+{head("SUPPORT", "サポート", "お困りのことがあれば、まずはよくある質問をご覧ください。お問い合わせには通常3営業日以内にお返事します。")}
+<div class="minis">
+<a class="mini link" href="#faq"><span class="ico">💬</span><b>よくある質問</b><p>購入・復元・通知・問題の誤りなど</p></a>
+<a class="mini link" href="#contact"><span class="ico">✉️</span><b>メールで問い合わせる</b><p>{MAIL}</p></a>
+<a class="mini link" href="/hunting/"><span class="ico">📱</span><b>アプリの紹介</b><p>{APP}の機能と料金</p></a>
+</div>
+<h2 class="section-title" id="faq">よくある質問</h2>
+<div class="faq">
 <details><summary>無料版と有料版の違いは？</summary><p>無料版は、問題が分野ごとに20問まで、模擬試験が1回、体系まとめが各試験の最初の1章です。買い切り（¥800）で、全問題・模擬試験の何度でも・まとめの全章が使えます。分析とグラフ、取得までのやること・期限の通知は無料でも使えます。月額料金や広告はありません。</p></details>
 <details><summary>購入した機能が使えなくなりました。</summary><p>アプリの「設定 → 購入を復元する」を押してください。購入時と同じ Apple ID / Google アカウントでサインインしている必要があります。</p></details>
 <details><summary>機種変更したとき、学習記録は引き継げますか？</summary><p>学習記録は端末の中だけに保存しているため、今は新しい端末に引き継げません（引き継ぎの機能は準備中です）。購入は「購入を復元する」で引き継げます。</p></details>
@@ -254,12 +266,16 @@ PAGES = {
 <details><summary>この問題は本番の試験と同じですか？</summary><p>いいえ。公式の試験問題ではなく、法令・公的資料をもとに独自に作成した練習問題です。</p></details>
 <details><summary>期限の通知が来ません。</summary><p>端末の「設定 → 通知」で、{APP} の通知が許可されているかご確認ください。</p></details>
 <details><summary>返金してほしい。</summary><p>購入はストア（Apple / Google）を通して行われるため、返金は各ストアの窓口からお申し込みください。</p></details>
-<h2>お問い合わせ</h2>
-<div class="card"><p>メール: <a href="mailto:{MAIL}">{MAIL}</a></p>
-<p class="muted">お使いの端末（例: iPhone 16）、OS のバージョン、アプリのバージョン、起きたことをお書き添えください。通常 3 営業日以内にお返事します。</p></div>
+</div>
+<div class="contact band" id="contact">
+<div><span class="eyebrow">CONTACT</span><p class="cta-title">メールでお問い合わせ</p>
+<p>お使いの端末（例: iPhone 16）、OS のバージョン、アプリのバージョン、起きたことをお書き添えください。通常 3 営業日以内にお返事します。</p></div>
+<a class="btn btn-y" href="mailto:{MAIL}">{MAIL}</a>
+</div>
 """),
 "/privacy/": ("プライバシーポリシー", f"{BRAND}のアプリとサイトにおける個人情報の取り扱い。", f"""
-<h1>プライバシーポリシー</h1>
+{head("PRIVACY", "プライバシーポリシー", "アプリとこのサイトでの、情報の取り扱いについて。")}
+<article class="doc">
 <p class="muted">最終更新: {UPDATED}</p>
 <p>{BRAND}（以下「当方」）は、当方が提供するアプリ（以下「本アプリ」）およびこのサイトにおける利用者の情報を、以下のとおり取り扱います。</p>
 <h2>1. 集める情報</h2>
@@ -276,9 +292,11 @@ PAGES = {
 <p>内容を変更する場合は、このページでお知らせします。</p>
 <h2>7. お問い合わせ先</h2>
 <p>{BRAND}　<a href="mailto:{MAIL}">{MAIL}</a></p>
+</article>
 """),
 "/terms/": ("利用規約", f"{BRAND}のアプリの利用規約。", f"""
-<h1>利用規約</h1>
+{head("TERMS", "利用規約", "アプリをお使いいただくときの約束ごとです。")}
+<article class="doc">
 <p class="muted">最終更新: {UPDATED}</p>
 <p>この規約は、{BRAND}（以下「当方」）が提供するアプリ（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用された時点で、この規約に同意したものとみなします。</p>
 <h2>1. 本アプリの内容</h2>
@@ -295,6 +313,7 @@ PAGES = {
 <p>当方は、本アプリの内容やこの規約を変更し、または提供を終了することがあります。</p>
 <h2>7. 準拠法</h2>
 <p>この規約は日本法に従って解釈されます。</p>
+</article>
 """),
 }
 

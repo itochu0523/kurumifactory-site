@@ -39,10 +39,10 @@ def table(sec):
     return f'<h3>{escape(sec["title"])}</h3><table class="compare sum">' + "".join(rows) + "</table>"
 
 
-def shot(name, alt=""):
+def shot(name, alt="", eager=False):
     """端末の枠つきの画面（assets/img/hunting/<name>.webp）"""
     return (f'<div class="phone"><img src="/assets/img/hunting/{name}.webp" width="640" height="1391" '
-            f'loading="lazy" decoding="async" alt="{alt}"></div>')
+            f'loading="{"eager" if eager else "lazy"}" decoding="async" alt="{alt}"></div>')
 
 
 def cta(app, screen="home"):
@@ -136,6 +136,9 @@ def hub_panels():
     return f'<div class="panels">{cards}</div>'
 
 
+# ヒーローの見出し（2 行目は黄色）
+HEAD = {'trap': ('わな猟免許の', '試験対策'), 'net': ('網猟免許の', '試験対策'), 'gun1': ('第一種銃猟免許の', '試験対策'),
+        'koushu': ('猟銃等講習会の', '考査対策'), 'numbers': ('ひっかけ注意。', 'まぎらわしい数字'), 'species': ('狩猟鳥獣の', '見分け方・覚え方')}
 SHOTS = {'trap': 'quiz_trap', 'net': 'quiz_net', 'gun1': 'quiz_gun1', 'koushu': 'stats', 'numbers': 'summary', 'species': 'summary'}  # ヒーローに出す画面
 
 
@@ -143,28 +146,34 @@ def pages(app):
     out = {}
     for x in LPS:
         pain = "".join(f"<li>{escape(p)}</li>" for p in x["pains"])
-        sums = "".join(f'<div class="panel">{table(DATA["summary"][k])}</div>' for k in x["sums"])
-        out[x["path"]] = (x["title"], x["desc"], f"""
-{rail(x["path"])}
-<section class="panel hero hero-split"><div>
-<span class="badge">{x["icon"]} {escape(x["short"])}</span>
-<h1>{escape(x["h1"])}</h1>
+        sums = "".join(f'<div class="sum-card">{table(DATA["summary"][k])}</div>' for k in x["sums"])
+        sums = f'<h2 class="section-title">覚えておきたい数字・一覧</h2>{sums}' if sums else ""
+        l1, l2 = HEAD[x["sample"]]
+        out[x["path"]] = (x["title"], x["desc"], f"""<!--BAND-->
+<div class="wrap hero hero-lp">
+<div class="hero-text">
+<span class="eyebrow"><span class="eb-ico">{x["icon"]}</span>{escape(x["short"])}｜かりべん</span>
+<h1>{l1}<br><em>{l2}</em></h1>
 <p class="lead">{x["lead"]}</p>
-<div class="tiles">
-<div class="tile"><b>{x["count"]}<small>{x["unit"]}</small></b><span>アプリに収録</span></div>
-<div class="tile"><b>{x["fmt"]}</b><span>形式</span></div>
-<div class="tile"><b>3<small>問</small></b><span>無料の例題</span></div>
-<div class="tile"><b>¥800</b><span>買い切り・広告なし</span></div>
+<div class="hero-stats">
+<div><b>{x["count"]}<small>{x["unit"]}</small></b><span>アプリに収録</span></div>
+<div><b>{x["fmt"]}</b><span>形式</span></div>
+<div><b>3<small>問</small></b><span>無料の例題</span></div>
+<div><b>¥800</b><span>買い切り・広告なし</span></div>
 </div>
+<div class="hero-actions"><a class="btn btn-y" href="#quiz">例題を解いてみる ↓</a><a class="btn-ghost" href="/hunting/">アプリの紹介 →</a></div>
 </div>
-{shot(SHOTS[x["sample"]], x["short"] + "の問題の画面")}
-</section>
-<div class="panels two">
-<section class="panel"><h2>こんな悩みに</h2><ul class="checks">{pain}</ul></section>
-<section class="panel"><h2>アプリでは</h2><p>{escape(x["note"])}</p></section>
+<div class="hero-phones single">{shot(SHOTS[x["sample"]], x["short"] + "の問題の画面", True)}</div>
+</div>
+<!--/BAND-->
+{rail(x["path"])}
+<div class="duo">
+<section class="duo-card"><span class="f-kicker">こんな悩みに</span><ul class="checks">{pain}</ul></section>
+<section class="duo-card accent"><span class="f-kicker">アプリでは</span><p>{escape(x["note"])}</p></section>
 </div>
 {sums}
-<h2 class="sec">まずは解いてみよう</h2>
+<h2 class="section-title" id="quiz">まずは解いてみよう</h2>
+<p class="section-lead">答えは「答えを見る」を押すと開きます。根拠の条文や公的資料つきです。</p>
 <div class="quizzes">{quiz(DATA["samples"][x["sample"]])}</div>
 {cta(app, "home")}
 {pager(x["path"])}
