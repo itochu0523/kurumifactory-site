@@ -8,7 +8,11 @@ from taiken import pages as taiken_pages
 ROOT = Path(__file__).resolve().parent.parent
 BRAND = "Kurumi Factory"
 MAIL = "support@kurumifactory.com"
-UPDATED = "2026年11月19日"
+UPDATED = "2026年11月30日"
+# アクセス計測（Cookie なし・自前。管理画面は伊藤さんのみ）。空なら計測を入れない。
+# ローカル確認は KF_STATS=http://localhost:8787 python3 tools/build.py
+import os
+STATS = os.environ.get("KF_STATS", "")
 APP = "かりべん"  # アプリ名（2026-11-23 決定）
 APP_DESC = "狩猟免許・猟銃講習の問題集"
 
@@ -76,6 +80,7 @@ def layout(title, desc, body, path):
 <link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script src="/assets/theme.js"></script>
 <script src="/assets/pager.js" defer></script>
+{f'<script src="{STATS}/t.js" defer></script>' if STATS else ""}
 </head><body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">{BRAND}</a>
 <div class="head-right"><nav><a href="/hunting/">狩猟アプリ</a><a href="/news/">更新情報</a><a href="/support/">サポート</a></nav>
@@ -290,7 +295,9 @@ PAGES = {
 <h2>3. 通知</h2>
 <p>期限のお知らせは、端末内で予約する通知（ローカル通知）を使います。通知の内容が外部に送られることはありません。</p>
 <h2>4. 広告・解析</h2>
-<p>本アプリは広告を表示せず、利用状況の解析ツールも組み込んでいません。このサイトも Cookie を使用していません。</p>
+<p>本アプリは広告を表示せず、利用状況の解析ツールも組み込んでいません。</p>
+<p>このサイトでは、より役に立つページにするため、当方が運用する計測の仕組み（Cloudflare 上で動作）で次の情報を記録しています: 見たページ、どのサイトやリンクから来たか（参照元・リンクに付けた印）、押したリンクの行き先（ストア・note など）、端末の種類と OS、国・地域、日時。</p>
+<p>Cookie などの識別子は使わず、IP アドレスも保存しません。訪問者の数は、IP アドレスとブラウザの情報を日ごとに変わる秘密の値と混ぜた、元に戻せない短い印で数えます。この印は日をまたいで同じにならないため、特定の人を追いかけることはできません。記録は当方だけが見られ、第三者に提供せず、2 年で消去します。</p>
 <h2>5. お問い合わせで頂いた情報</h2>
 <p>メールでお問い合わせいただいた場合、頂いたメールアドレスと内容は、返信と不具合の修正のためにのみ使い、第三者に提供しません（法令に基づく場合を除きます）。</p>
 <h2>6. 変更</h2>
