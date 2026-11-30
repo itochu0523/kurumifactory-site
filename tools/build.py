@@ -2,7 +2,7 @@
 使い方: python3 tools/build.py  （ページ本文は PAGES を編集）"""
 from pathlib import Path
 
-from lp import NOTE_HOME, cta, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
+from lp import NOTE_HOME, cta, stores, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
 from taiken import pages as taiken_pages
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +19,7 @@ APP_DESC = "狩猟免許・猟銃講習の問題集"
 
 # 更新情報（新しいものを上に追加する）。tag: release / update / fix / info
 NEWS = [
+    ("2026-12-01", "release", "かりべん", "iPhone・iPad 版を App Store で公開しました。基本は無料、全部使うなら買い切り ¥800 です。Android 版は準備中です。"),
     ("2026-11-29", "update", "", "サイトのデザインを新しくしました。アプリの画面と機能を、くわしくご紹介しています。"),
     ("2026-11-29", "info", "かりべん", "iPhone・iPad 版を App Store の審査に提出しました。公開したら、ここでお知らせします。"),
     ("2026-11-19", "info", "", "公式サイトを公開しました。狩猟アプリは iPhone・iPad・Android 向けに準備中です。"),
@@ -47,8 +48,9 @@ def phone(name, cls="", alt=""):
             f'loading="{"eager" if eager else "lazy"}" decoding="async" alt="{alt}"></div>')
 
 
-STORES = ('<div class="stores"><span class="store" aria-disabled="true"><span class="s-txt"><small>近日公開</small>App Store</span></span>'
-          '<span class="store" aria-disabled="true"><span class="s-txt"><small>準備中</small>Google Play</span></span></div>')
+STORES = stores("hunting_hero")
+# iPhone の Safari で、アプリ紹介のページの上に「入手」の帯を出す（Apple の標準機能）
+APP_BANNER = '\n<meta name="apple-itunes-app" content="app-id=6839119812">'
 
 
 # CSS を変えたら URL も変わるように（古い見た目が残らないよう、中身の指紋を付ける）
@@ -75,7 +77,7 @@ def layout(title, desc, body, path):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://kurumifactory.com{path}"><meta property="og:type" content="website">
 <meta property="og:image" content="https://kurumifactory.com/assets/img/{og}"><meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light dark">{APP_BANNER if path.startswith("/hunting/") else ""}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script src="/assets/theme.js"></script>
@@ -104,10 +106,10 @@ PAGES = {
 </div>
 <!--/BAND-->
 <h2 class="section-title">アプリ</h2>
-<p class="section-lead">いま公開に向けて準備しているアプリです。</p>
+<p class="section-lead">公開中のアプリです。</p>
 <a class="app-show band" href="/hunting/">
 <div class="a-body">
-<span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">App Store 審査中</span>
+<span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">App Store で公開中</span>
 <h3>{APP}</h3>
 <p class="a-sub">{APP_DESC}</p>
 <p>狩猟免許600問・猟銃講習759問。取得までの24の手順と書類・費用・期限をロードマップで。ひっかけの数字のまとめと、合格予想の分析も。</p>
@@ -137,7 +139,7 @@ PAGES = {
 <h1>狩猟免許、<br><em>取るまで迷わない。</em></h1>
 <p class="lead">試験の勉強から、猟銃の所持許可・狩猟者登録の手続きまで。<br>「何を覚えるか」と「いつまでに何をするか」を、このアプリひとつで。</p>
 {STORES}
-<p class="muted">iPhone・iPad 版は App Store の審査中です。公開したら<a href="/news/">更新情報</a>でお知らせします。</p>
+<p class="muted">iPhone・iPad 版を公開しました。Android 版は準備中です。公開したら<a href="/news/">更新情報</a>でお知らせします。</p>
 <div class="hero-stats">
 <div><b>600<small>問</small></b><span>狩猟免許（3択）</span></div>
 <div><b>759<small>問</small></b><span>猟銃講習（○×）</span></div>
@@ -330,7 +332,7 @@ PAGES = {
 }
 
 PAGES.update(lp_pages(APP))
-PAGES.update(taiken_pages(cta(APP)))  # 体験記（記事があるときだけ）
+PAGES.update(taiken_pages(cta(APP, c="taiken")))  # 体験記（記事があるときだけ）
 
 for path, (title, desc, body) in PAGES.items():
     out = ROOT / "index.html" if path == "/" else ROOT / path.strip("/") / "index.html"

@@ -3,6 +3,7 @@
 更新: hunting-app で python3 tools/export_lp_data.py → このサイトで python3 tools/build.py"""
 import hashlib
 import json
+import os
 from html import escape
 from pathlib import Path
 
@@ -45,13 +46,24 @@ def shot(name, alt="", eager=False):
             f'loading="{"eager" if eager else "lazy"}" decoding="async" alt="{alt}"></div>')
 
 
-def cta(app, screen="home"):
+# ストアへのリンクは計測用の /go/ を通す（どのページのどのボタンから押されたかを数える）
+GO = os.environ.get("KF_STATS", "https://kf-insights.kurumifactory-insights.workers.dev")
+
+
+def stores(c):
+    """ストアのボタン。c = 置き場所の名前（計測のキャンペーン名）"""
+    return (f'<div class="stores"><a class="store live" href="{GO}/go/appstore?s=site&amp;c={c}">'
+            '<span class="s-txt"><small>ダウンロード</small>App Store</span></a>'
+            '<span class="store" aria-disabled="true"><span class="s-txt"><small>準備中</small>Google Play</span></span></div>')
+
+
+def cta(app, screen="home", c="cta"):
     return f"""<div class="cta cta-band band">
 <div class="cta-body">
 <span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">{app}</span>
 <p class="cta-title">続きは「{app}」で</p>
 <p>狩猟免許 {C['hunter']}問・猟銃講習 {C['gun']}問・まとめ {C['summary_items']}項目。<br>まずは無料で。全部使うなら<b>買い切り ¥800</b>（月額・広告なし）。</p>
-<div class="stores"><span class="store" aria-disabled="true"><span class="s-txt"><small>近日公開</small>App Store</span></span><span class="store" aria-disabled="true"><span class="s-txt"><small>準備中</small>Google Play</span></span></div>
+{stores(c)}
 <p><a class="btn" href="/hunting/">アプリのくわしい紹介を見る</a></p>
 </div>
 {shot(screen, app + "の画面")}
@@ -205,7 +217,7 @@ def pages(app):
 <p class="section-lead">答えは「答えを見る」を押すと開きます。根拠の条文や公的資料つきです。</p>
 <div class="quizzes">{quiz(DATA["samples"][x["sample"]])}</div>
 {note_card(x["sample"])}
-{cta(app, "home")}
+{cta(app, "home", "lp_" + x["path"].strip("/").split("/")[-1])}
 {pager(x["path"])}
 <p class="muted small">本ページとアプリの問題は、法令・公的資料をもとに独自に作成したもので、公式の試験問題ではありません。法令は改正されることがあるため、受験・申請の前に都道府県・警察署の最新情報をご確認ください。</p>
 """)
