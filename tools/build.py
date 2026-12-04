@@ -39,7 +39,7 @@ def news_list(items):
 
 
 # ページごとの共有画像（SNS・チャットに貼ったときの絵）。無いページはアプリ紹介の絵
-OG = {"/": "og-hunting.png", "/hunting/": "og-hunting.png"}
+OG = {"/": "og-top.png", "/hunting/": "og-hunting.png"}
 
 
 def phone(name, cls="", alt=""):
