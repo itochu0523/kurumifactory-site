@@ -4,6 +4,7 @@ from pathlib import Path
 
 from lp import NOTE_HOME, cta, stores, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
 from taiken import pages as taiken_pages
+from market import home
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAND = "Kurumi Factory"
@@ -98,25 +99,7 @@ def layout(title, desc, body, path):
 
 
 PAGES = {
-"/": ("Kurumi Factory", "毎日の「やりたい」を支える、小さくて使いやすいアプリをつくっています。", f"""<!--BAND-->
-<div class="wrap home-hero">
-<span class="eyebrow">KURUMI FACTORY</span>
-<h1>小さくて、<br><em>ちゃんと使える</em>アプリを。</h1>
-<p class="lead">自分が毎日使いたいと思えるものだけを、ひとつずつ丁寧につくる個人の工房です。<br>広告なし・登録なし・データは端末の中だけ。</p>
-</div>
-<!--/BAND-->
-<h2 class="section-title">アプリ</h2>
-<p class="section-lead">公開中のアプリです。</p>
-<a class="app-show band" href="/hunting/">
-<div class="a-body">
-<span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">App Store で公開中</span>
-<h3>{APP}</h3>
-<p class="a-sub">{APP_DESC}</p>
-<p>狩猟免許600問・猟銃講習759問。取得までの24の手順と書類・費用・期限をロードマップで。ひっかけの数字のまとめと、合格予想の分析も。</p>
-<span class="go">くわしく見る →</span>
-</div>
-<div class="a-phones">{phone("steps", "back", "取得ロードマップの画面")}{phone("home", "front", "ホーム画面")}</div>
-</a>
+"/": ("Kurumi Factory", "狩猟免許の勉強アプリ「かりべん」ほか、小さくて使いやすいアプリをつくる個人の工房。広告なし・登録なし・データは端末の中だけ。", home(f"""
 {note_card("intro")}
 <h2 class="section-title">つくり方の約束</h2>
 <div class="minis">
@@ -130,7 +113,7 @@ PAGES = {
 <p><a href="/news/">すべての更新情報 →</a></p>
 <h2 class="section-title">お問い合わせ</h2>
 <p>ご質問・不具合のご報告は <a href="/support/">サポート</a> からどうぞ。</p>
-"""),
+""")),
 "/hunting/": (APP, "狩猟免許試験と猟銃等講習会の考査対策アプリ。狩猟免許600問・猟銃講習759問、ひっかけと数字のまとめ、合格予想の分析、取得までの手続きと期限の通知まで。", f"""
 <!--BAND-->
 <div class="wrap hero">
