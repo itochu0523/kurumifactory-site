@@ -10,9 +10,10 @@ from lp import GO  # 計測リンクの入口を共通に
 APPS = [
     dict(key="kariben", name="かりべん", sub="狩猟免許・猟銃講習の問題集", icon="kariben-icon.webp",
          status="live", page="/hunting/", platforms="iPhone・iPad",
-         shots=[("home", "ホーム"), ("steps", "取得ロードマップ"), ("quiz", "問題"), ("stats", "分析"),
-                ("summary", "体系まとめ"), ("money", "費用と期限")],
-         features=["狩猟免許 600問・猟銃講習 759問", "50問・60分の模擬考査", "まぎらわしい数字を並べて比べる",
+         shots=[("home", "ホーム"), ("zukan", "鳥獣図鑑"), ("challenge", "鳥獣チャレンジ"), ("promises", "7つの約束"),
+                ("steps", "取得ロードマップ"), ("quiz", "問題"), ("stats", "分析"), ("summary", "体系まとめ"),
+                ("money", "費用と期限")],
+         features=["狩猟免許 676問・猟銃講習 759問", "狩猟鳥獣46種の図鑑と、60秒の鳥獣チャレンジ", "50問・60分の模擬考査", "まぎらわしい数字を並べて比べる",
                    "合格予想と苦手な論点ランキング", "取得までの 24 の手順と期限の通知", "すべての問題に条文などの根拠"],
          price="基本は無料。全部使うなら買い切り ¥800（サブスク・広告なし）"),
     dict(key="karimapu", name="かりまぷ", sub="かりべんの姉妹アプリ", icon="karimapu-icon.webp",
@@ -38,7 +39,7 @@ def hero(a):
 <span class="mk-tag">NOW ON THE APP STORE</span>
 <div class="mk-id"><img src="/assets/img/{a['icon']}" width="64" height="64" alt=""><div><h2>{a['name']}</h2><p>{a['sub']}</p></div></div>
 <p class="mk-catch">狩猟免許、<br><em>取るまで迷わない。</em></p>
-<ul class="mk-stats"><li><b>600<small>問</small></b><span>狩猟免許</span></li><li><b>759<small>問</small></b><span>猟銃講習</span></li><li><b>24<small>手順</small></b><span>取得ロードマップ</span></li></ul>
+<ul class="mk-stats"><li><b>676<small>問</small></b><span>狩猟免許</span></li><li><b>759<small>問</small></b><span>猟銃講習</span></li><li><b>24<small>手順</small></b><span>取得ロードマップ</span></li></ul>
 <div class="mk-actions"><a class="mk-get" href="{go('top_hero')}"><span class="mk-apple"></span>App Store で入手</a><a class="mk-more" href="{a['page']}">くわしく見る</a></div>
 </div>
 <div class="mk-art" aria-hidden="true">{phone("steps", "back", "")}{phone("home", "front", "")}
