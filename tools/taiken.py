@@ -7,7 +7,7 @@
     icon: 🌲
     desc: 一覧と検索結果に出る 1〜2 文
     time: 20:00（任意。date と合わせた日本時間になるまでは「予告」だけ出す。予約公開は GitHub Actions が 1 時間ごとに作り直す）
-    tags: 狩猟免許日記, 狩猟免許, 初心者講習会（「, 」区切り。サイトのタグと note のハッシュタグになる）
+    tags: 狩猟免許体験日記, 狩猟免許, 初心者講習会（「, 」区切り。サイトのタグと note のハッシュタグになる）
     ---
     本文（## 見出し、- 箇条書き、**太字**、[文字](URL)、空行で段落）
 
@@ -144,21 +144,21 @@ def pages(cta):
     # タグは記事数の多い順（同数なら最初に出てきた順）
     all_tags = sorted(dict.fromkeys(t for a in arts for t in a["tags"]),
                       key=lambda t: -sum(t in a["tags"] for a in arts))
-    out["/hunting/taiken/"] = ("狩猟の体験記", "狩猟免許の取得から猟銃の所持許可、はじめての猟期まで。現場でしかわからないことを、体験から書いています。", f"""
-<span class="badge">🌲 体験記</span>
-<h1>狩猟の体験記</h1>
-<p class="lead">狩猟免許の取得から、猟銃の所持許可、はじめての猟期まで。<br>困ったこと、助けてもらったこと、現場でしかわからないことを書いています。</p>
+    out["/hunting/taiken/"] = ("狩猟免許体験日記", "狩猟免許の取得から猟銃の所持許可まで。現場でしかわからないことを、体験から書いています。", f"""
+<span class="badge">📔 体験日記</span>
+<h1>狩猟免許体験日記</h1>
+<p class="lead">狩猟免許の取得から、猟銃の所持許可まで。<br>困ったこと、助けてもらったこと、現場でしかわからないことを書いています。</p>
 {chips(all_tags)}
 <div class="panels">{teaser}{cards(arts)}</div>
 {cta}
 """)
     for t in all_tags:
         xs = [a for a in arts if t in a["tags"]]
-        out[tag_path(t)] = (f"#{t} の体験記", f"狩猟の体験記のうち、「{t}」の記事の一覧です。", f"""
-<p class="muted small"><a href="/hunting/taiken/">体験記</a> › タグ</p>
+        out[tag_path(t)] = (f"#{t}｜狩猟免許体験日記", f"狩猟免許体験日記のうち、「{t}」の記事の一覧です。", f"""
+<p class="muted small"><a href="/hunting/taiken/">狩猟免許体験日記</a> › タグ</p>
 <span class="badge">🏷 タグ</span>
 <h1>#{escape(t)}</h1>
-<p class="lead">「{escape(t)}」の体験記 {len(xs)} 本</p>
+<p class="lead">「{escape(t)}」の記事 {len(xs)} 本</p>
 <div class="panels">{cards(xs)}</div>
 {chips(all_tags)}
 {cta}
@@ -174,7 +174,7 @@ def pages(cta):
             return (f'<a class="pg {cls}" href="/hunting/taiken/{x["slug"]}/" data-{cls}><small>{label}</small>'
                     f'<b>{x["icon"]} {escape(x["title"])}</b></a>') if x else '<span class="pg empty"></span>'
         out[f"/hunting/taiken/{a['slug']}/"] = (a["title"], a["desc"], f"""
-<p class="muted small"><a href="/hunting/taiken/">体験記</a> › {ymd(a["date"])}</p>
+<p class="muted small"><a href="/hunting/taiken/">狩猟免許体験日記</a> › {ymd(a["date"])}</p>
 <article class="panel article">
 <h1>{a["icon"]} {escape(a["title"])}</h1>
 {chips(a["tags"])}
@@ -182,7 +182,7 @@ def pages(cta):
 </article>
 {cta}
 <div class="pager">{btn(prev, "prev", "← 前の話")}{btn(nxt, "next", "次の話 →")}</div>
-<p><a href="/hunting/taiken/">体験記の一覧へ</a></p>
+<p><a href="/hunting/taiken/">狩猟免許体験日記の一覧へ</a></p>
 """)
     return out
 
@@ -198,8 +198,8 @@ def note_drafts():
             f"# {a['title']}", "",
             "ハッシュタグ: " + " ".join("#" + t for t in a["tags"]), "", "---", "",
             body, "", "---", "",
-            "この体験記は、サイトにもまとめています。",
-            f"👉 体験記の一覧: {u('/hunting/taiken/')}", "",
+            "「狩猟免許体験日記」は、サイトにもまとめています。",
+            f"👉 狩猟免許体験日記（一覧）: {u('/hunting/taiken/')}", "",
             "狩猟免許と猟銃講習の勉強には、アプリ「かりべん」を作りました。",
             "狩猟免許 676問・猟銃講習 759問、鳥獣図鑑、まぎらわしい数字のまとめ、合格予想の分析、取得までの手続きと期限の通知まで。",
             "まずは無料で。全部使うなら買い切り ¥800（月額料金・広告なし）。",

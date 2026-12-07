@@ -102,8 +102,8 @@ def layout(title, desc, body, path):
 
 
 # 体験記への入口（記事があるときだけ）
-TAIKEN_LINK = ('<h2 class="section-title">体験記</h2>\n<div class="minis">'
-    '<a class="mini link" href="/hunting/taiken/"><span class="ico">🌲</span><b>狩猟の体験記</b>'
+TAIKEN_LINK = ('<h2 class="section-title">狩猟免許体験日記</h2>\n<div class="minis">'
+    '<a class="mini link" href="/hunting/taiken/"><span class="ico">📔</span><b>狩猟免許体験日記</b>'
     '<p>狩猟免許の取得から猟銃の所持許可まで、実際にやってみた記録</p></a></div>') if taiken_load() else ""
 
 PAGES = {
