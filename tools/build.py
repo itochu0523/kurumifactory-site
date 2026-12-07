@@ -4,6 +4,7 @@ from pathlib import Path
 
 from lp import NOTE_HOME, cta, stores, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
 from taiken import pages as taiken_pages
+from taiken import load as taiken_load
 from market import home
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -98,6 +99,11 @@ def layout(title, desc, body, path):
 </body></html>
 """
 
+
+# 体験記への入口（記事があるときだけ）
+TAIKEN_LINK = ('<h2 class="section-title">体験記</h2>\n<div class="minis">'
+    '<a class="mini link" href="/hunting/taiken/"><span class="ico">🌲</span><b>狩猟の体験記</b>'
+    '<p>狩猟免許の取得から猟銃の所持許可まで、実際にやってみた記録</p></a></div>') if taiken_load() else ""
 
 PAGES = {
 "/": ("Kurumi Factory", "狩猟免許の勉強アプリ「かりべん」ほか、小さくて使いやすいアプリをつくる個人の工房。広告なし・登録なし・データは端末の中だけ。", home(f"""
@@ -260,6 +266,7 @@ PAGES = {
 <p class="muted">本アプリは公式の試験問題ではありません。試験の合格や許可の取得を保証するものではありません。法令は改正されることがあるため、受験・申請の前に必ず各都道府県・警察署の最新情報をご確認ください。</p>
 <p class="muted"><a href="/privacy/">プライバシーポリシー</a>　<a href="/terms/">利用規約</a></p>
 
+{TAIKEN_LINK}
 <h2 class="section-title">このアプリの更新情報</h2>
 {news_list([n for n in NEWS if n[2] in ("", APP)][:5])}
 <p><a href="/news/">すべての更新情報 →</a></p>

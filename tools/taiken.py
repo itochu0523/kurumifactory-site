@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "taiken"
 SITE = "https://kurumifactory.com"
+from lp import GO  # ストアへの計測リンクの置き場
 
 
 def load():
@@ -139,7 +140,7 @@ def note_drafts():
             "狩猟免許 676問・猟銃講習 759問、鳥獣図鑑、まぎらわしい数字のまとめ、合格予想の分析、取得までの手続きと期限の通知まで。",
             "まずは無料で。全部使うなら買い切り ¥800（月額料金・広告なし）。",
             f"👉 アプリの紹介: {u('/hunting/')}",
-            "App Store: 【公開後にリンク】", "Google Play: 【公開後にリンク】", ""])
+            f"👉 App Store: {GO}/go/appstore?s=note&m=article&c=taiken_{a['slug']}", "Android 版は準備中です。", ""])
         p = out_dir / f"{a['slug']}.md"
         p.write_text(text, encoding="utf-8")
         print("note 用", p)
