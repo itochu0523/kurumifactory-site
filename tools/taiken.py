@@ -6,6 +6,7 @@
     date: 2026-12-01
     icon: 🌲
     desc: 一覧と検索結果に出る 1〜2 文
+    time: 20:00（任意。date と合わせた日本時間になるまでは「予告」だけ出す。予約公開は GitHub Actions が 1 時間ごとに作り直す）
     tags: 狩猟免許日記, 狩猟免許, 初心者講習会（「, 」区切り。サイトのタグと note のハッシュタグになる）
     ---
     本文（## 見出し、- 箇条書き、**太字**、[文字](URL)、空行で段落）
@@ -14,8 +15,10 @@
     python3 tools/build.py             … サイトに反映（build.py から呼ばれる）
     python3 tools/taiken.py --note     … note 用の文章を ../hunting-app/docs/note/taiken/ に書き出す
 """
+import os
 import re
 import sys
+from datetime import datetime, timedelta, timezone
 from html import escape
 from urllib.parse import quote
 from pathlib import Path
@@ -23,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "taiken"
 SITE = "https://kurumifactory.com"
+JST = timezone(timedelta(hours=9))
 from lp import GO  # ストアへの計測リンクの置き場
 
 
@@ -40,8 +44,23 @@ def load():
             if not meta.get(k):
                 raise SystemExit(f"{k} がありません: {p}")
         tags = [t.strip().lstrip("#") for t in re.split(r"[,、]", meta.get("tags", "")) if t.strip()]
-        out.append({**meta, "slug": p.stem, "body": m.group(2).strip(), "icon": meta.get("icon", "🌲"), "tags": tags})
-    return sorted(out, key=lambda a: a["date"], reverse=True)
+        at = datetime.fromisoformat(f'{meta["date"]}T{meta.get("time", "00:00")}').replace(tzinfo=JST)
+        out.append({**meta, "slug": p.stem, "body": m.group(2).strip(), "icon": meta.get("icon", "🌲"), "tags": tags, "at": at})
+    return sorted(out, key=lambda a: a["at"], reverse=True)
+
+
+def split(arts):
+    """公開済み（新しい順）と、まだ公開時刻前の予告（近い順）に分ける"""
+    # 確認用: TAIKEN_NOW=2026-12-08T20:00 で「その時刻のサイト」を作れる
+    now = datetime.fromisoformat(os.environ["TAIKEN_NOW"]).replace(tzinfo=JST) if os.environ.get("TAIKEN_NOW") else datetime.now(JST)
+    return [a for a in arts if a["at"] <= now], sorted((a for a in arts if a["at"] > now), key=lambda a: a["at"])
+
+
+def when(a):
+    """予告の表示（例: 12月8日（火）20時 公開予定）"""
+    w = "月火水木金土日"[a["at"].weekday()]
+    t = f'{a["at"].hour}時' + (f'{a["at"].minute}分' if a["at"].minute else "")
+    return f'{a["at"].month}月{a["at"].day}日（{w}）{t} 公開予定'
 
 
 def inline(s):
@@ -107,9 +126,14 @@ def chips(tags):
 
 def pages(cta):
     """記事がひとつも無いときは何も作らない（空の一覧を公開しない）"""
-    arts = load()
+    arts, soon = split(load())
     if not arts:
         return {}
+    # 予告カード（リンクなし。本文はまだ出さない）
+    teaser = "".join(
+        f'<div class="panel link teaser"><span class="p-icon">{a["icon"]}</span><span><span class="badge">次回予告</span></span>'
+        f'<b>{escape(a["title"])}</b><span class="muted small">{when(a)}</span>'
+        f'<span class="small">{escape(a["desc"])}</span></div>' for a in soon)
     out = {}
     def cards(xs):
         return "".join(
@@ -125,7 +149,7 @@ def pages(cta):
 <h1>狩猟の体験記</h1>
 <p class="lead">狩猟免許の取得から、猟銃の所持許可、はじめての猟期まで。<br>困ったこと、助けてもらったこと、現場でしかわからないことを書いています。</p>
 {chips(all_tags)}
-<div class="panels">{cards(arts)}</div>
+<div class="panels">{teaser}{cards(arts)}</div>
 {cta}
 """)
     for t in all_tags:
@@ -144,6 +168,9 @@ def pages(cta):
     for i, a in enumerate(seq):
         prev, nxt = (seq[i - 1] if i > 0 else None), (seq[i + 1] if i + 1 < len(seq) else None)
         def btn(x, cls, label):
+            if not x and cls == "next" and soon:  # 最新話の「次の話」は予告にする
+                return (f'<span class="pg next"><small>次回予告・{when(soon[0])}</small>'
+                        f'<b>{soon[0]["icon"]} {escape(soon[0]["title"])}</b></span>')
             return (f'<a class="pg {cls}" href="/hunting/taiken/{x["slug"]}/" data-{cls}><small>{label}</small>'
                     f'<b>{x["icon"]} {escape(x["title"])}</b></a>') if x else '<span class="pg empty"></span>'
         out[f"/hunting/taiken/{a['slug']}/"] = (a["title"], a["desc"], f"""

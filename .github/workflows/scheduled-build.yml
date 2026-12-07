@@ -1,0 +1,32 @@
+# 体験記の予約公開: 1 時間ごとにサイトを作り直し、変わったときだけコミットして Pages を作り直す
+name: 予約公開
+on:
+  schedule:
+    - cron: "5 * * * *"   # 毎時 5 分（GitHub の混雑で数分〜十数分遅れることがある）
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: scheduled-build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: サイトを作り直す
+        run: python3 tools/build.py
+      - name: 変わっていたら公開
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "予約公開: 体験記を公開時刻に合わせて更新"
+          git push
+          # 念のため Pages の作り直しを依頼（自動で始まっていれば重複しても問題ない）
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
