@@ -5,7 +5,7 @@ from pathlib import Path
 from lp import NOTE_HOME, cta, stores, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
 from urllib.parse import quote
 from taiken import pages as taiken_pages
-from taiken import load as taiken_load
+from taiken import latest_block as taiken_block
 from market import home
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -89,7 +89,7 @@ def layout(title, desc, body, path):
 {f'<script src="{STATS}/t.js" defer></script>' if STATS else ""}
 </head><body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">{BRAND}</a>
-<div class="head-right"><nav><a href="/hunting/">狩猟アプリ</a><a href="/news/">更新情報</a><a href="/support/">サポート</a></nav>
+<div class="head-right"><nav>{nav(path)}</nav>
 <button id="theme-btn" class="theme-btn" type="button"><span class="icon">🌓</span><span class="label">自動</span></button></div></div></header>
 {band}
 <main><div class="wrap">
@@ -101,13 +101,18 @@ def layout(title, desc, body, path):
 """
 
 
-# 体験記への入口（記事があるときだけ）
-TAIKEN_LINK = ('<h2 class="section-title">狩猟免許体験日記</h2>\n<div class="minis">'
-    '<a class="mini link" href="/hunting/taiken/"><span class="ico">📔</span><b>狩猟免許体験日記</b>'
-    '<p>狩猟免許の取得から猟銃の所持許可まで、実際にやってみた記録</p></a></div>') if taiken_load() else ""
+
+def nav(path):
+    """ヘッダーのメニュー。今いるページのタブに印（体験日記は /hunting/taiken/ 以下）"""
+    items = [("/hunting/", "狩猟アプリ"), ("/hunting/taiken/", '<span class="wide">狩猟免許</span>体験日記'),
+             ("/news/", "更新情報"), ("/support/", "サポート")]
+    here = "/hunting/taiken/" if path.startswith("/hunting/taiken/") else ("/hunting/" if path.startswith("/hunting/") else path)
+    return "".join(f'<a href="{u}"{" aria-current=page" if u == here else ""}>{l}</a>' for u, l in items)
+
 
 PAGES = {
 "/": ("Kurumi Factory", "狩猟免許の勉強アプリ「かりべん」ほか、小さくて使いやすいアプリをつくる個人の工房。広告なし・登録なし・データは端末の中だけ。", home(f"""
+{taiken_block()}
 {note_card("intro")}
 <h2 class="section-title">つくり方の約束</h2>
 <div class="minis">
@@ -267,7 +272,7 @@ PAGES = {
 <p class="muted">本アプリは公式の試験問題ではありません。試験の合格や許可の取得を保証するものではありません。法令は改正されることがあるため、受験・申請の前に必ず各都道府県・警察署の最新情報をご確認ください。</p>
 <p class="muted"><a href="/privacy/">プライバシーポリシー</a>　<a href="/terms/">利用規約</a></p>
 
-{TAIKEN_LINK}
+{taiken_block()}
 <h2 class="section-title">このアプリの更新情報</h2>
 {news_list([n for n in NEWS if n[2] in ("", APP)][:5])}
 <p><a href="/news/">すべての更新情報 →</a></p>

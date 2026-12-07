@@ -401,3 +401,14 @@ dialog.mk-sheet[open]{animation:mkup .32s cubic-bezier(.2,.8,.2,1)}
 }
 @media (max-width:420px){.mk-title{font-size:30px}.mk-catch{font-size:32px}.sh-head{flex-wrap:wrap}.sh-head .mk-get{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.mk-float,.mk-next img,.mk-hero,.mk-hero::after,.mk-route path{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+
+/* ヘッダー: 今いるタブ。スマホは「体験日記」に短く */
+nav a[aria-current=page]{color:var(--text);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+@media (max-width:560px){nav a{margin-right:12px;font-size:14px}nav .wide{display:none}}
+/* 体験日記のもくじ */
+.toc ol{list-style:none;margin:10px 0 0;padding:0}
+.toc li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.toc .no{flex:none;width:24px;height:24px;border-radius:99px;background:var(--line);text-align:center;font-size:13px;line-height:24px;font-weight:700}
+.toc li.cur .no{background:var(--accent);color:#1f1a12}.toc li.soon{color:var(--sub)}
+.app-box{margin-top:18px}
+@media (max-width:560px){.panels{grid-template-columns:1fr}}

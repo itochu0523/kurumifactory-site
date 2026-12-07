@@ -7,6 +7,8 @@
     icon: 🌲
     desc: 一覧と検索結果に出る 1〜2 文
     time: 20:00（任意。date と合わせた日本時間になるまでは「予告」だけ出す。予約公開は GitHub Actions が 1 時間ごとに作り直す）
+    app: この話とつながるアプリの機能（1〜2 文。記事のあとのアプリ案内に出る）
+    screen: steps（アプリ案内に出す画面。assets/img/hunting/<名前>.webp）
     tags: 狩猟免許体験日記, 狩猟免許, 初心者講習会（「, 」区切り。サイトのタグと note のハッシュタグになる）
     ---
     本文（## 見出し、- 箇条書き、**太字**、[文字](URL)、空行で段落）
@@ -27,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "taiken"
 SITE = "https://kurumifactory.com"
 JST = timezone(timedelta(hours=9))
-from lp import GO  # ストアへの計測リンクの置き場
+from lp import GO, shot, stores  # ストアへの計測リンクの置き場・画面・ストアボタン
 
 
 def load():
@@ -124,23 +126,69 @@ def chips(tags):
             + "</div>") if tags else ""
 
 
+def card(a):
+    return (f'<a class="panel link" href="/hunting/taiken/{a["slug"]}/"><span class="p-icon">{a["icon"]}</span>'
+            f'<b>{escape(a["title"])}</b><span class="muted small">{ymd(a["date"])}</span>'
+            f'<span class="small">{escape(a["desc"])}</span>'
+            f'<span class="muted small">{" ".join("#" + escape(t) for t in a["tags"])}</span></a>')
+
+
+def teaser_card(a):
+    """予告カード（リンクなし。本文はまだ出さない）"""
+    return (f'<div class="panel link teaser"><span class="p-icon">{a["icon"]}</span><span><span class="badge">次回予告</span></span>'
+            f'<b>{escape(a["title"])}</b><span class="muted small">{when(a)}</span>'
+            f'<span class="small">{escape(a["desc"])}</span></div>')
+
+
+def toc(seq, soon, cur):
+    """シリーズのもくじ（書いた順）。今読んでいる話に印、予告は日時だけ"""
+    li = "".join(
+        f'<li{" class=cur" if a is cur else ""}><span class="no">{i + 1}</span>'
+        + (f'<span><b>{escape(a["title"])}</b><span class="muted small">　いま読んでいる話</span></span>' if a is cur
+           else f'<a href="/hunting/taiken/{a["slug"]}/">{escape(a["title"])}</a>')
+        + "</li>" for i, a in enumerate(seq))
+    li += "".join(f'<li class="soon"><span class="no">{len(seq) + j + 1}</span><span>{escape(a["title"])}'
+                  f'<span class="muted small">　{when(a)}</span></span></li>' for j, a in enumerate(soon))
+    return f'<nav class="panel toc" aria-label="もくじ"><b>📔 狩猟免許体験日記 もくじ</b><ol>{li}</ol></nav>'
+
+
+def app_box(a):
+    """記事のすぐ下のアプリ案内。この話とつながる機能を書き、ストアへは記事ごとに数える"""
+    text = a.get("app") or "狩猟免許と猟銃講習の勉強は、アプリ「かりべん」で。"
+    c = f"taiken_{a['slug']}"
+    return f"""<div class="cta cta-band band app-box">
+<div class="cta-body">
+<span class="eyebrow"><img src="/assets/img/kariben-icon.webp" width="44" height="44" alt="">この話とつながる「かりべん」の機能</span>
+<p>{inline(text)}</p>
+<p class="small muted">まずは無料で。全部使うなら買い切り ¥800（月額料金・広告なし）。</p>
+{stores(c)}
+<p><a class="btn" href="/hunting/?from={c}">アプリのくわしい紹介を見る</a></p>
+</div>
+{shot(a.get("screen", "home"), "かりべんの画面")}
+</div>"""
+
+
+def latest_block(n=3):
+    """トップ・アプリ紹介ページに置く入口（次回予告と新しい話）。記事がなければ空"""
+    arts, soon = split(load())
+    if not arts:
+        return ""
+    return (f'<h2 class="section-title">📔 狩猟免許体験日記</h2>'
+            f'<p class="muted">狩猟免許と猟銃の所持許可を、実際に取るまでの記録。つまずいたこと、反省したことを、そのまま書いています。</p>'
+            f'<div class="panels">{"".join(teaser_card(a) for a in soon[:1])}{"".join(card(a) for a in arts[:n])}</div>'
+            f'<p><a href="/hunting/taiken/">すべての話を読む →</a></p>')
+
+
 def pages(cta):
     """記事がひとつも無いときは何も作らない（空の一覧を公開しない）"""
     arts, soon = split(load())
     if not arts:
         return {}
     # 予告カード（リンクなし。本文はまだ出さない）
-    teaser = "".join(
-        f'<div class="panel link teaser"><span class="p-icon">{a["icon"]}</span><span><span class="badge">次回予告</span></span>'
-        f'<b>{escape(a["title"])}</b><span class="muted small">{when(a)}</span>'
-        f'<span class="small">{escape(a["desc"])}</span></div>' for a in soon)
+    teaser = "".join(teaser_card(a) for a in soon)
     out = {}
     def cards(xs):
-        return "".join(
-            f'<a class="panel link" href="/hunting/taiken/{a["slug"]}/"><span class="p-icon">{a["icon"]}</span>'
-            f'<b>{escape(a["title"])}</b><span class="muted small">{ymd(a["date"])}</span>'
-            f'<span class="small">{escape(a["desc"])}</span>'
-            f'<span class="muted small">{" ".join("#" + escape(t) for t in a["tags"])}</span></a>' for a in xs)
+        return "".join(card(a) for a in xs)
     # タグは記事数の多い順（同数なら最初に出てきた順）
     all_tags = sorted(dict.fromkeys(t for a in arts for t in a["tags"]),
                       key=lambda t: -sum(t in a["tags"] for a in arts))
@@ -180,8 +228,9 @@ def pages(cta):
 {chips(a["tags"])}
 {to_html(a["body"])}
 </article>
-{cta}
+{app_box(a)}
 <div class="pager">{btn(prev, "prev", "← 前の話")}{btn(nxt, "next", "次の話 →")}</div>
+{toc(seq, soon, a)}
 <p><a href="/hunting/taiken/">狩猟免許体験日記の一覧へ</a></p>
 """)
     return out
