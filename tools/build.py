@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from lp import NOTE_HOME, cta, stores, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
+from urllib.parse import quote
 from taiken import pages as taiken_pages
 from taiken import load as taiken_load
 from market import home
@@ -78,7 +79,7 @@ def layout(title, desc, body, path):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="https://kurumifactory.com{path}"><meta property="og:type" content="website">
+<meta property="og:url" content="https://kurumifactory.com{quote(path)}"><meta property="og:type" content="website">
 <meta property="og:image" content="https://kurumifactory.com/assets/img/{og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">{APP_BANNER if path.startswith("/hunting/") else ""}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -355,7 +356,7 @@ for path, (title, desc, body) in PAGES.items():
     print("生成", out.relative_to(ROOT))
 
 # 検索エンジン向け（ページを足したら自動で載る）
-urls = "".join(f"<url><loc>https://kurumifactory.com{p}</loc></url>" for p in PAGES)
+urls = "".join(f"<url><loc>https://kurumifactory.com{quote(p)}</loc></url>" for p in PAGES)  # 日本語のタグ URL は % 表記に
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n", encoding="utf-8")
 (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://kurumifactory.com/sitemap.xml\n", encoding="utf-8")
 print("生成 sitemap.xml robots.txt")

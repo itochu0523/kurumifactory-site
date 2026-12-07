@@ -6,6 +6,7 @@
     date: 2026-12-01
     icon: 🌲
     desc: 一覧と検索結果に出る 1〜2 文
+    tags: 狩猟免許日記, 狩猟免許, 初心者講習会（「, 」区切り。サイトのタグと note のハッシュタグになる）
     ---
     本文（## 見出し、- 箇条書き、**太字**、[文字](URL)、空行で段落）
 
@@ -16,6 +17,7 @@
 import re
 import sys
 from html import escape
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,7 +39,8 @@ def load():
         for k in ("title", "date", "desc"):
             if not meta.get(k):
                 raise SystemExit(f"{k} がありません: {p}")
-        out.append({**meta, "slug": p.stem, "body": m.group(2).strip(), "icon": meta.get("icon", "🌲")})
+        tags = [t.strip().lstrip("#") for t in re.split(r"[,、]", meta.get("tags", "")) if t.strip()]
+        out.append({**meta, "slug": p.stem, "body": m.group(2).strip(), "icon": meta.get("icon", "🌲"), "tags": tags})
     return sorted(out, key=lambda a: a["date"], reverse=True)
 
 
@@ -86,21 +89,54 @@ def ymd(d):
     return f"{y}年{int(m)}月{int(dd)}日"
 
 
+def tag_path(t):
+    """ページの置き場（フォルダ名は日本語のまま）"""
+    return f"/hunting/taiken/tag/{t}/"
+
+
+def tag_url(t):
+    """リンク用（% 表記）"""
+    return quote(tag_path(t))
+
+
+def chips(tags):
+    """タグの一覧（押すとそのタグの記事だけの一覧へ）"""
+    return ('<div class="chips">' + "".join(f'<a class="chip small" href="{tag_url(t)}">#{escape(t)}</a>' for t in tags)
+            + "</div>") if tags else ""
+
+
 def pages(cta):
     """記事がひとつも無いときは何も作らない（空の一覧を公開しない）"""
     arts = load()
     if not arts:
         return {}
     out = {}
-    cards = "".join(
-        f'<a class="panel link" href="/hunting/taiken/{a["slug"]}/"><span class="p-icon">{a["icon"]}</span>'
-        f'<b>{escape(a["title"])}</b><span class="muted small">{ymd(a["date"])}</span>'
-        f'<span class="small">{escape(a["desc"])}</span></a>' for a in arts)
+    def cards(xs):
+        return "".join(
+            f'<a class="panel link" href="/hunting/taiken/{a["slug"]}/"><span class="p-icon">{a["icon"]}</span>'
+            f'<b>{escape(a["title"])}</b><span class="muted small">{ymd(a["date"])}</span>'
+            f'<span class="small">{escape(a["desc"])}</span>'
+            f'<span class="muted small">{" ".join("#" + escape(t) for t in a["tags"])}</span></a>' for a in xs)
+    # タグは記事数の多い順（同数なら最初に出てきた順）
+    all_tags = sorted(dict.fromkeys(t for a in arts for t in a["tags"]),
+                      key=lambda t: -sum(t in a["tags"] for a in arts))
     out["/hunting/taiken/"] = ("狩猟の体験記", "狩猟免許の取得から猟銃の所持許可、はじめての猟期まで。現場でしかわからないことを、体験から書いています。", f"""
 <span class="badge">🌲 体験記</span>
 <h1>狩猟の体験記</h1>
 <p class="lead">狩猟免許の取得から、猟銃の所持許可、はじめての猟期まで。<br>困ったこと、助けてもらったこと、現場でしかわからないことを書いています。</p>
-<div class="panels">{cards}</div>
+{chips(all_tags)}
+<div class="panels">{cards(arts)}</div>
+{cta}
+""")
+    for t in all_tags:
+        xs = [a for a in arts if t in a["tags"]]
+        out[tag_path(t)] = (f"#{t} の体験記", f"狩猟の体験記のうち、「{t}」の記事の一覧です。", f"""
+<p class="muted small"><a href="/hunting/taiken/">体験記</a> › タグ</p>
+<span class="badge">🏷 タグ</span>
+<h1>#{escape(t)}</h1>
+<p class="lead">「{escape(t)}」の体験記 {len(xs)} 本</p>
+<div class="panels">{cards(xs)}</div>
+{chips(all_tags)}
 {cta}
 """)
     # 一覧は新しい順、記事どうしのページ送りは書いた順（古い→新しい）
@@ -114,6 +150,7 @@ def pages(cta):
 <p class="muted small"><a href="/hunting/taiken/">体験記</a> › {ymd(a["date"])}</p>
 <article class="panel article">
 <h1>{a["icon"]} {escape(a["title"])}</h1>
+{chips(a["tags"])}
 {to_html(a["body"])}
 </article>
 {cta}
@@ -132,7 +169,7 @@ def note_drafts():
         body = re.sub(r"^- ", "・", a["body"], flags=re.M)
         text = "\n".join([
             f"# {a['title']}", "",
-            "ハッシュタグ: #狩猟 #狩猟免許 #ハンター #ジビエ #わな猟 #猟銃", "", "---", "",
+            "ハッシュタグ: " + " ".join("#" + t for t in a["tags"]), "", "---", "",
             body, "", "---", "",
             "この体験記は、サイトにもまとめています。",
             f"👉 体験記の一覧: {u('/hunting/taiken/')}", "",
