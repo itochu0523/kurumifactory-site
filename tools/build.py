@@ -22,6 +22,7 @@ APP_DESC = "狩猟免許・猟銃講習の問題集"
 
 # 更新情報（新しいものを上に追加する）。tag: release / update / fix / info
 NEWS = [
+    ("2026-12-09", "update", "かりべん", "バージョン 1.2 を公開しました。試験の予定日から逆算して今日の目標と問題を決める「学習プラン」、今週の達成やがんばりの記録、毎日の勉強の通知を追加しました。"),
     ("2026-12-07", "update", "かりべん", "バージョン 1.1 を公開しました。狩猟鳥獣46種の鳥獣図鑑、60秒で答える鳥獣チャレンジ、はじめての人へ「7つの約束」を追加し、狩猟免許の問題は676問になりました。"),
     ("2026-12-01", "release", "かりべん", "iPhone・iPad 版を App Store で公開しました。基本は無料、全部使うなら買い切り ¥800 です。Android 版は準備中です。"),
     ("2026-11-29", "update", "", "サイトのデザインを新しくしました。アプリの画面と機能を、くわしくご紹介しています。"),
@@ -127,7 +128,7 @@ PAGES = {
 <h2 class="section-title">お問い合わせ</h2>
 <p>ご質問・不具合のご報告は <a href="/support/">サポート</a> からどうぞ。</p>
 """)),
-"/hunting/": (APP, "狩猟免許試験と猟銃等講習会の考査対策アプリ。狩猟免許676問・猟銃講習759問、鳥獣図鑑と鳥獣チャレンジ、ひっかけと数字のまとめ、合格予想の分析、取得までの手続きと期限の通知まで。", f"""
+"/hunting/": (APP, "狩猟免許試験と猟銃等講習会の考査対策アプリ。狩猟免許676問・猟銃講習759問、試験日から逆算する学習プラン、鳥獣図鑑と鳥獣チャレンジ、ひっかけと数字のまとめ、合格予想の分析、取得までの手続きと期限の通知まで。", f"""
 <!--BAND-->
 <div class="wrap hero">
 <div class="hero-text">
@@ -165,53 +166,60 @@ PAGES = {
 <div class="f-shot">{phone("steps", "", "取得ロードマップの画面")}</div>
 </section>
 <section class="feature rev">
+<div><span class="f-kicker">学習プラン・無料</span>
+<h3>試験日から逆算して、<br>今日やることが決まる。</h3>
+<p>試験の予定日を入れると、残りの期間を「基礎づくり → 苦手つぶし → 仕上げ」に分け、今日の目標の数を毎日決めます。間違えた問題、復習の時期が来た問題、苦手な分野から、今日の分をまとめて出題。</p>
+<ul><li>今週の達成・連続日数・12週間の記録・達成バッジ</li><li>決めた時刻に1日1回、勉強の通知（端末の中だけで予約）</li></ul></div>
+<div class="f-shot">{phone("plan", "", "学習プランの画面。全体のながれと今日の目標")}</div>
+</section>
+<section class="feature">
 <div><span class="f-kicker">書類のチェック</span>
 <h3>用意する書類を、<br>チェックで管理。</h3>
 <p>診断書・住民票・写真など、手順ごとに必要な書類をそろえた順にチェック。時間のかかる書類には「早めに」の印が付きます。</p>
 <ul><li>都道府県や警察署で求められた書類は、自分で足せる</li><li>そろった数がひと目でわかる</li></ul></div>
 <div class="f-shot">{phone("step", "", "手順の詳しい画面と書類のチェック")}</div>
 </section>
-<section class="feature">
+<section class="feature rev">
 <div><span class="f-kicker">費用と期限</span>
 <h3>手数料・狩猟税の目安と、<br>期限の通知。</h3>
 <p>受験料・許可の手数料・狩猟税などの目安を一覧に。試験日や許可の日を入れると、法令どおりに期限を計算します。</p>
 <ul><li>30日前・7日前・当日に通知</li><li>計算のもとにした条文を表示</li></ul></div>
 <div class="f-shot">{phone("money", "", "費用と期限の画面")}</div>
 </section>
-<section class="feature rev">
+<section class="feature">
 <div><span class="f-kicker">問題演習</span>
 <h3>狩猟免許676問・<br>猟銃講習759問。</h3>
 <p>法令・猟具・鳥獣・保護管理・安全を分野別に。受ける免許に合わせて出題し、すべての問題に、もとにした条文や公的資料を表示します。</p>
 <ul><li>模擬試験と、本番と同じ50問・60分の模擬考査</li><li>間違えた問題・苦手な問題だけを解き直し</li></ul></div>
 <div class="f-shot">{phone("quiz", "", "問題と解説、根拠の条文")}</div>
 </section>
-<section class="feature">
+<section class="feature rev">
 <div><span class="f-kicker">鳥獣図鑑・46種</span>
 <h3>狩猟鳥獣を、<br>図鑑で覚える。</h3>
 <p>狩猟鳥獣46種（鳥26・獣20）と、間違えやすい36種。見分けのポイント、1日に捕れる数の上限、オスに限る・捕獲禁止の地域などの注意を、根拠の条文や環境省の資料といっしょに。</p>
 <ul><li>間違えやすい相手を押すと、その鳥獣のページへ</li><li>鳥獣の問題も76問追加</li></ul></div>
 <div class="f-shot">{phone("zukan", "", "鳥獣図鑑。マガモのページ")}</div>
 </section>
-<section class="feature rev">
+<section class="feature">
 <div><span class="f-kicker">鳥獣チャレンジ</span>
 <h3>60秒で、<br>狩猟鳥獣を即答。</h3>
 <p>名前を見て「狩猟鳥獣」か「ちがう」かを、すばやく答えるゲーム。「どっちが狩猟鳥獣？」「1日いくつまで？」もあります。まちがえた鳥獣は、そのまま図鑑で確認。</p>
 <ul><li>自己ベストとコンボを記録</li><li>無料でも1日1回あそべます</li></ul></div>
 <div class="f-shot">{phone("challenge", "", "鳥獣チャレンジの画面")}</div>
 </section>
-<section class="feature">
+<section class="feature rev">
 <div><span class="f-kicker">はじめての人へ・無料</span>
 <h3>狩猟は、<br>管理がいちばん大事。</h3>
 <p>銃は自分で基準に合った設備に。実包は銃と一緒にしまわない。わなには表示を付けて毎日見回る。これから始める方に知ってほしい「7つの約束」を、根拠の条文と関係する問題つきでまとめました。</p></div>
 <div class="f-shot">{phone("promises", "", "7つの約束の画面")}</div>
 </section>
-<section class="feature rev">
+<section class="feature">
 <div><span class="f-kicker">体系まとめ・210項目</span>
 <h3>まぎらわしい数字を、<br>並べて覚える。</h3>
 <p>「30日と14日」「3年・10年・20年」。試験でねらわれる数字を並べて比べる章と、ひっかけ注意つきの要点まとめ。答えを隠して暗記チェックもできます。</p></div>
 <div class="f-shot">{phone("summary", "", "まぎらわしい数字のまとめ")}</div>
 </section>
-<section class="feature">
+<section class="feature rev">
 <div><span class="f-kicker">分析とグラフ</span>
 <h3>合格予想と、<br>苦手がわかる。</h3>
 <p>合格予想、毎日の学習量、正答率の推移、分野ごとの正答率。苦手な論点のランキングから、そこだけをまとめて解き直せます。</p></div>
@@ -241,6 +249,7 @@ PAGES = {
 <tr><th>体系まとめ</th><td>各試験の最初の1章</td><td class="paid">全7章（まぎらわしい数字の章を含む）</td></tr>
 <tr><th>鳥獣図鑑</th><td>一覧（名前と区分）</td><td class="paid">見分け・上限・注意まで</td></tr>
 <tr><th>鳥獣チャレンジ</th><td>1日1回</td><td class="paid">何度でも</td></tr>
+<tr><th>学習プラン・毎日の通知</th><td>使えます</td><td class="paid">使えます</td></tr>
 <tr><th>7つの約束・サポート</th><td>使えます</td><td class="paid">使えます</td></tr>
 <tr><th>分析とグラフ</th><td>使えます</td><td class="paid">使えます</td></tr>
 <tr><th>取得までのやること・期限の通知</th><td>使えます</td><td class="paid">使えます</td></tr>

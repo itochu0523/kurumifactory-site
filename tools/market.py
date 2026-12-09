@@ -10,10 +10,10 @@ from lp import GO  # 計測リンクの入口を共通に
 APPS = [
     dict(key="kariben", name="かりべん", sub="狩猟免許・猟銃講習の問題集", icon="kariben-icon.webp",
          status="live", page="/hunting/", platforms="iPhone・iPad",
-         shots=[("home", "ホーム"), ("zukan", "鳥獣図鑑"), ("challenge", "鳥獣チャレンジ"), ("promises", "7つの約束"),
+         shots=[("home", "ホーム"), ("plan", "学習プラン"), ("zukan", "鳥獣図鑑"), ("challenge", "鳥獣チャレンジ"), ("promises", "7つの約束"),
                 ("steps", "取得ロードマップ"), ("quiz", "問題"), ("stats", "分析"), ("summary", "体系まとめ"),
                 ("money", "費用と期限")],
-         features=["狩猟免許 676問・猟銃講習 759問", "狩猟鳥獣46種の図鑑と、60秒の鳥獣チャレンジ", "50問・60分の模擬考査", "まぎらわしい数字を並べて比べる",
+         features=["狩猟免許 676問・猟銃講習 759問", "試験日から逆算する学習プランと毎日の通知", "狩猟鳥獣46種の図鑑と、60秒の鳥獣チャレンジ", "50問・60分の模擬考査", "まぎらわしい数字を並べて比べる",
                    "合格予想と苦手な論点ランキング", "取得までの 24 の手順と期限の通知", "すべての問題に条文などの根拠"],
          price="基本は無料。全部使うなら買い切り ¥800（サブスク・広告なし）"),
     dict(key="karimapu", name="かりまぷ", sub="かりべんの姉妹アプリ", icon="karimapu-icon.webp",

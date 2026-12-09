@@ -10,7 +10,7 @@ RAW = APP / "docs" / "store" / "raw" / "iphone"
 OUT = ROOT / "assets" / "img"
 
 # 画面（撮影用ビルドの iPhone 6.9 型 1320x2868）→ 幅 640 の WebP
-SCREENS = ["home", "steps", "step", "docs", "money", "quiz", "stats", "summary", "quiz_trap", "quiz_net", "quiz_gun1"]
+SCREENS = ["home", "plan", "zukan", "challenge", "promises", "steps", "step", "docs", "money", "quiz", "stats", "summary", "quiz_trap", "quiz_net", "quiz_gun1"]
 
 
 def main():
