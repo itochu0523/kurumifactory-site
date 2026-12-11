@@ -153,6 +153,13 @@ def cover(a, eager=False):
             f'<span class="tk-cover-no">{f"COLUMN {n:02d}" if n else "体験日記"}</span></span>')
 
 
+def thumb(a):
+    """前後の話ボタンの小さい表紙"""
+    if (ROOT / COVER.format(a["slug"]).lstrip("/")).exists():
+        return f'<img class="tk-thumb" src="{COVER.format(a["slug"])}" alt="" width="160" height="84" loading="lazy" decoding="async">'
+    return f'<span class="tk-thumb tk-thumb-text">{a["icon"]}</span>'
+
+
 def badge_no(a):
     n = col_no(a)
     return f'<span class="tk-no">コラム{n}</span>' if n else ""
@@ -187,12 +194,12 @@ def toc(seq, soon, cur):
     """シリーズのもくじ（書いた順）。今読んでいる話に印、予告は日時だけ"""
     li = "".join(
         f'<li{" class=cur" if a is cur else ""}><span class="no">{i + 1}</span>'
-        + (f'<span><b>{escape(a["title"])}</b><span class="muted small">　いま読んでいる話</span></span>' if a is cur
-           else f'<a href="/hunting/taiken/{a["slug"]}/">{escape(a["title"])}</a>')
+        + (f'<span><b>{escape(short_title(a))}</b><span class="tk-here">いま読んでいる話</span></span>' if a is cur
+           else f'<a href="/hunting/taiken/{a["slug"]}/">{escape(short_title(a))}</a>')
         + "</li>" for i, a in enumerate(seq))
-    li += "".join(f'<li class="soon"><span class="no">{len(seq) + j + 1}</span><span>{escape(a["title"])}'
+    li += "".join(f'<li class="soon"><span class="no">{len(seq) + j + 1}</span><span>{escape(short_title(a))}'
                   f'<span class="muted small">　{when(a)}</span></span></li>' for j, a in enumerate(soon))
-    return f'<nav class="panel toc" aria-label="もくじ"><b>📔 狩猟免許体験日記 もくじ</b><ol>{li}</ol></nav>'
+    return f'<nav class="panel toc tk-toc" aria-label="もくじ"><span class="tk-toc-head"><span class="tk-toc-kicker">SERIES</span><b>狩猟免許体験日記 もくじ</b></span><ol>{li}</ol></nav>'
 
 
 def app_box(a):
@@ -256,21 +263,34 @@ def pages(cta):
         prev, nxt = (seq[i - 1] if i > 0 else None), (seq[i + 1] if i + 1 < len(seq) else None)
         def btn(x, cls, label):
             if not x and cls == "next" and soon:  # 最新話の「次の話」は予告にする
-                return (f'<span class="pg next"><small>次回予告・{when(soon[0])}</small>'
-                        f'<b>{soon[0]["icon"]} {escape(soon[0]["title"])}</b></span>')
-            return (f'<a class="pg {cls}" href="/hunting/taiken/{x["slug"]}/" data-{cls}><small>{label}</small>'
-                    f'<b>{x["icon"]} {escape(x["title"])}</b></a>') if x else '<span class="pg empty"></span>'
+                x = soon[0]
+                return (f'<span class="pg tk-pg next soon"><span class="tk-pg-text"><small>次回予告 · {when(x)}</small>'
+                        f'<b>{escape(short_title(x))}</b></span>{thumb(x)}</span>')
+            if not x:
+                return '<span class="pg empty"></span>'
+            body = f'<span class="tk-pg-text"><small>{label}</small><b>{escape(short_title(x))}</b></span>'
+            return (f'<a class="pg tk-pg {cls}" href="/hunting/taiken/{x["slug"]}/" data-{cls}>'
+                    + (thumb(x) + body if cls == "prev" else body + thumb(x)) + '</a>')
+        n = col_no(a)
+        mins = max(1, round(len(re.sub(r"\s", "", a["body"])) / 500))  # 1 分 500 字で読む目安
         out[f"/hunting/taiken/{a['slug']}/"] = (a["title"], a["desc"], f"""
-<p class="muted small"><a href="/hunting/taiken/">狩猟免許体験日記</a> › {ymd(a["date"])}</p>
-<article class="panel article">
-<h1>{a["icon"]} {escape(a["title"])}</h1>
+<nav class="tk-crumb small" aria-label="現在地"><a href="/hunting/taiken/">狩猟免許体験日記</a><span aria-hidden="true">›</span><span>{f"コラム{n}" if n else escape(short_title(a))}</span></nav>
+<header class="tk-hero">
+{cover(a, eager=True)}
+<div class="tk-hero-body">
+<div class="tk-meta">{badge_no(a)}<time datetime="{a["date"]}">{ymd(a["date"])}</time><span>約{mins}分で読めます</span><span>全{len(seq)}話中 第{i + 1}話</span></div>
+<h1 class="tk-h1">{escape(short_title(a))}</h1>
+<p class="tk-lead">{escape(a["desc"])}</p>
 {chips(a["tags"])}
+</div>
+</header>
+<article class="tk-article">
 {to_html(a["body"])}
 </article>
 {app_box(a)}
-<div class="pager">{btn(prev, "prev", "← 前の話")}{btn(nxt, "next", "次の話 →")}</div>
+<div class="pager tk-pager">{btn(prev, "prev", "← 前の話")}{btn(nxt, "next", "次の話 →")}</div>
 {toc(seq, soon, a)}
-<p><a href="/hunting/taiken/">狩猟免許体験日記の一覧へ</a></p>
+<p class="tk-back"><a class="btn" href="/hunting/taiken/">狩猟免許体験日記の一覧へ</a></p>
 """)
     return out
 
