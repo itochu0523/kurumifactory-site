@@ -72,7 +72,7 @@ def inline(s):
 
 
 def to_html(md):
-    """必要なぶんだけの Markdown 変換（見出し・箇条書き・段落・引用）"""
+    """必要なぶんだけの Markdown 変換（見出し・箇条書き・段落・引用・図）"""
     html, para, items = [], [], []
 
     def flush():
@@ -95,6 +95,9 @@ def to_html(md):
             if para:
                 flush()
             items.append(t[2:] if t.startswith("- ") else t[1:])
+        elif m := re.fullmatch(r"!\[(.*?)\]\((/[^)\s]+)\)", t):
+            # 本文の図（例: ![説明](/assets/img/taiken/xxx.webp)）
+            flush(); html.append(f'<figure class="fig"><img src="{m[2]}" alt="{escape(m[1])}" loading="lazy" width="1280"></figure>')
         elif t.startswith("> "):
             flush(); html.append(f'<blockquote>{inline(t[2:])}</blockquote>')
         else:
