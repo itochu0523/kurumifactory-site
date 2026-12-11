@@ -125,22 +125,62 @@ def tag_url(t):
 
 def chips(tags):
     """タグの一覧（押すとそのタグの記事だけの一覧へ）"""
-    return ('<div class="chips">' + "".join(f'<a class="chip small" href="{tag_url(t)}">#{escape(t)}</a>' for t in tags)
+    return ('<div class="chips tk-chips">' + "".join(f'<a class="chip small" href="{tag_url(t)}">#{escape(t)}</a>' for t in tags)
             + "</div>") if tags else ""
 
 
-def card(a):
-    return (f'<a class="panel link" href="/hunting/taiken/{a["slug"]}/"><span class="p-icon">{a["icon"]}</span>'
-            f'<b>{escape(a["title"])}</b><span class="muted small">{ymd(a["date"])}</span>'
-            f'<span class="small">{escape(a["desc"])}</span>'
-            f'<span class="muted small">{" ".join("#" + escape(t) for t in a["tags"])}</span></a>')
+COVER = "/assets/img/taiken/cover/{}.webp"  # 一覧の表紙（note の見出し画像を縮小したもの。無ければ文字の表紙）
+
+
+def col_no(a):
+    """タイトルの【コラムN】から番号を取る（無ければ None）"""
+    m = re.search(r"【コラム(\d+)】", a["title"])
+    return int(m[1]) if m else None
+
+
+def short_title(a):
+    """表示用のタイトル（【コラムN】は番号の札に出すので外す）"""
+    return re.sub(r"^【コラム\d+】\s*", "", a["title"])
+
+
+def cover(a, eager=False):
+    """表紙。画像があれば画像、無ければ番号とアイコンの文字表紙"""
+    if (ROOT / COVER.format(a["slug"]).lstrip("/")).exists():
+        return (f'<span class="tk-cover"><img src="{COVER.format(a["slug"])}" alt="" width="960" height="503"'
+                f'{"" if eager else " loading=\"lazy\""} decoding="async"></span>')
+    n = col_no(a)
+    return (f'<span class="tk-cover tk-cover-text"><span class="tk-cover-icon">{a["icon"]}</span>'
+            f'<span class="tk-cover-no">{f"COLUMN {n:02d}" if n else "体験日記"}</span></span>')
+
+
+def badge_no(a):
+    n = col_no(a)
+    return f'<span class="tk-no">コラム{n}</span>' if n else ""
+
+
+def card(a, feature=False):
+    """一覧のカード。feature=True は一番新しい話（PC では横長の大きいカード）"""
+    tags = [t for t in a["tags"] if t != "狩猟免許体験日記"][:3]
+    return (f'<a class="tk-card{" tk-feature" if feature else ""}" href="/hunting/taiken/{a["slug"]}/">{cover(a, feature)}'
+            f'<span class="tk-body"><span class="tk-meta">{badge_no(a)}'
+            f'{"<span class=tk-new>NEW</span>" if feature else ""}<time datetime="{a["date"]}">{ymd(a["date"])}</time></span>'
+            f'<b class="tk-title">{escape(short_title(a))}</b>'
+            f'<span class="tk-desc">{escape(a["desc"])}</span>'
+            f'<span class="tk-tags">{"".join(f"<span>#{escape(t)}</span>" for t in tags)}</span>'
+            f'<span class="tk-more">読む <span aria-hidden="true">→</span></span></span></a>')
 
 
 def teaser_card(a):
-    """予告カード（リンクなし。本文はまだ出さない）"""
-    return (f'<div class="panel link teaser"><span class="p-icon">{a["icon"]}</span><span><span class="badge">次回予告</span></span>'
-            f'<b>{escape(a["title"])}</b><span class="muted small">{when(a)}</span>'
-            f'<span class="small">{escape(a["desc"])}</span></div>')
+    """予告（リンクなし。本文はまだ出さない）。細い帯で出す"""
+    return (f'<div class="tk-teaser"><span class="tk-teaser-label">次回予告</span>'
+            f'<span class="tk-teaser-body">{badge_no(a)}<b>{escape(short_title(a))}</b></span>'
+            f'<span class="tk-teaser-when">{when(a)}</span></div>')
+
+
+def grid(arts, soon=(), feature=True):
+    """予告の帯＋カードの並び。feature=True なら先頭を大きく"""
+    cards = "".join(card(a, feature and i == 0) for i, a in enumerate(arts))
+    return f'{"".join(teaser_card(a) for a in soon)}<div class="tk-grid">{cards}</div>'
 
 
 def toc(seq, soon, cur):
@@ -178,7 +218,7 @@ def latest_block(n=3):
         return ""
     return (f'<h2 class="section-title">📔 狩猟免許体験日記</h2>'
             f'<p class="muted">狩猟免許と猟銃の所持許可を、実際に取るまでの記録。つまずいたこと、反省したことを、そのまま書いています。</p>'
-            f'<div class="panels">{"".join(teaser_card(a) for a in soon[:1])}{"".join(card(a) for a in arts[:n])}</div>'
+            f'{grid(arts[:n], soon[:1])}'
             f'<p><a href="/hunting/taiken/">すべての話を読む →</a></p>')
 
 
@@ -187,11 +227,7 @@ def pages(cta):
     arts, soon = split(load())
     if not arts:
         return {}
-    # 予告カード（リンクなし。本文はまだ出さない）
-    teaser = "".join(teaser_card(a) for a in soon)
     out = {}
-    def cards(xs):
-        return "".join(card(a) for a in xs)
     # タグは記事数の多い順（同数なら最初に出てきた順）
     all_tags = sorted(dict.fromkeys(t for a in arts for t in a["tags"]),
                       key=lambda t: -sum(t in a["tags"] for a in arts))
@@ -200,7 +236,7 @@ def pages(cta):
 <h1>狩猟免許体験日記</h1>
 <p class="lead">狩猟免許の取得から、猟銃の所持許可まで。<br>困ったこと、助けてもらったこと、現場でしかわからないことを書いています。</p>
 {chips(all_tags)}
-<div class="panels">{teaser}{cards(arts)}</div>
+{grid(arts, soon)}
 {cta}
 """)
     for t in all_tags:
@@ -210,7 +246,7 @@ def pages(cta):
 <span class="badge">🏷 タグ</span>
 <h1>#{escape(t)}</h1>
 <p class="lead">「{escape(t)}」の記事 {len(xs)} 本</p>
-<div class="panels">{cards(xs)}</div>
+{grid(xs)}
 {chips(all_tags)}
 {cta}
 """)
