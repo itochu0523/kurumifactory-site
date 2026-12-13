@@ -96,7 +96,7 @@ def layout(title, desc, body, path):
 <main><div class="wrap">
 {body}
 </div></main>
-<footer><div class="wrap"><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="{NOTE_HOME}" target="_blank" rel="noopener">note</a>
+<footer><div class="wrap"><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/safety/">安心への取り組み</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="{NOTE_HOME}" target="_blank" rel="noopener">note</a>
 <p>&copy; 2026 {BRAND}</p></div></footer>
 </body></html>
 """
@@ -122,6 +122,7 @@ PAGES = {
 <div class="mini"><span class="ico">📜</span><b>根拠を示す</b><p>内容のもとにした法令や公的資料を、画面に表示します。</p></div>
 <div class="mini"><span class="ico">✉️</span><b>きちんとお返事</b><p>お問い合わせには、通常3営業日以内にお返事します。</p></div>
 </div>
+<p><a href="/safety/">預からないから、漏れようがない。安心への取り組み →</a></p>
 <h2 class="section-title">更新情報</h2>
 {news_list(NEWS[:3])}
 <p><a href="/news/">すべての更新情報 →</a></p>
@@ -229,7 +230,7 @@ PAGES = {
 <div class="minis">
 <div class="mini"><span class="ico">📜</span><b>すべての問題に根拠</b><p>条文（例: 鳥獣法 第40条）や公的資料を表示。条文と自動で照らし合わせて確認しています。</p></div>
 <div class="mini"><span class="ico">📴</span><b>オフラインで使える</b><p>電波のない山の中でも勉強できます。</p></div>
-<div class="mini"><span class="ico">🔒</span><b>登録不要</b><p>アカウントは要りません。記録は端末の中だけに保存します。</p></div>
+<a class="mini link" href="/safety/"><span class="ico">🔒</span><b>登録なし・追跡なし</b><p>アカウントは要りません。記録は端末の中だけ。くわしく →</p></a>
 </div>
 
 <h2 class="section-title">試験別の対策（例題つき）</h2>
@@ -239,6 +240,7 @@ PAGES = {
 <p class="section-lead">試験対策のコツや、取得までの手続きを note にも書いています。</p>
 {note_list()}
 
+<div class="safe-strip"><b>🔒 会員登録なし・追跡なし・広告なし。</b>学習記録は端末の中だけに保存し、当方のサーバーには送りません。<a href="/safety/">安心への取り組み →</a></div>
 <h2 class="section-title">無料版と有料版</h2>
 <p>まずは無料でお試しいただけます。気に入っていただけたら、買い切りですべての機能が使えます。<b>月額料金（サブスクリプション）や広告はありません。</b></p>
 <table class="compare">
@@ -286,6 +288,53 @@ PAGES = {
 {news_list([n for n in NEWS if n[2] in ("", APP)][:5])}
 <p><a href="/news/">すべての更新情報 →</a></p>
 {pager("/hunting/")}
+"""),
+"/safety/": ("安心への取り組み", f"{APP}は会員登録なし・広告なし・追跡なし。学習記録は端末の中だけに保存し、当方のサーバーには送りません。預かっていないから、当方から漏れることはありません。", f"""
+{head("SAFETY", "預からないから、<br>漏れようがない。", f"{APP}は、会員登録なし・広告なし・追跡なし。あなたの学習記録は、あなたの端末の中にだけあります。")}
+<div class="safe-big">
+<div><span class="ico">🙅</span><b>会員登録なし</b><p>名前もメールアドレスも、パスワードも要りません。ダウンロードしたら、すぐに使えます。</p></div>
+<div><span class="ico">👀</span><b>追跡なし・広告なし</b><p>利用状況の解析ツールも広告も、アプリに入れていません。何を解いたかを当方が見ることはありません。</p></div>
+<div><span class="ico">📱</span><b>記録は端末の中だけ</b><p>正答率・苦手・学習プラン・試験日は、端末の中に保存します。当方のサーバーには送りません。</p></div>
+</div>
+
+<h2 class="section-title">アプリが外とやりとりするのは、この3つだけ</h2>
+<p class="section-lead">どれも、あなたが自分でボタンを押したときだけです。</p>
+<table class="compare safe-table">
+<thead><tr><th>いつ</th><th>どこへ</th><th>当方に届くもの</th></tr></thead>
+<tbody>
+<tr><th>購入・購入の復元</th><td>Apple（App Store）</td><td>なし。支払いは Apple が処理し、カード情報やお名前は当方に届きません</td></tr>
+<tr><th>サポートページを開く</th><td>このサイト（ブラウザで開きます）</td><td>サイトの閲覧数として数えます（個人は特定しません。<a href="#site">くわしく</a>）</td></tr>
+<tr><th>メールで問い合わせる</th><td>あなたのメールアプリ</td><td>あなたが送信したメールだけ</td></tr>
+</tbody>
+</table>
+<p class="muted">勉強の通知は、端末の中で予約する通知です。通知の内容が外に送られることはありません。</p>
+
+<h2 class="section-title">App Store の表示も「データの収集なし」</h2>
+<div class="safe-proof">
+<p class="safe-quote">データの収集なし</p>
+<p>App Store の{APP}のページの「プライバシー」の欄に、この表示があります。アプリが集めるデータを、デベロッパーが Apple に申告したものです。</p>
+<p><a class="btn" href="https://apps.apple.com/jp/app/id6839119812" rel="noopener">App Store で確かめる</a></p>
+</div>
+
+<h2 class="section-title">自分で確かめられます</h2>
+<ul class="checks">
+<li><b>機内モードにしても動きます。</b>購入以外のすべての機能が、電波がなくても使えます。山の中でも勉強できるのは、そのためです</li>
+<li><b>iPhone の「App プライバシーレポート」</b>（設定 → プライバシーとセキュリティ）をオンにすると、アプリがどこと通信したかを確かめられます</li>
+<li><b>アプリを削除すると、記録も消えます。</b>当方の手元には、もともと何も残っていません</li>
+</ul>
+
+<h2 class="section-title">正直にお伝えしておくこと</h2>
+<div class="faq">
+<details><summary>機種変更したら、記録は引き継げますか？</summary><p>今は引き継げません。記録を当方のサーバーに置いていないためです（引き継ぎの方法は準備中です）。購入は「購入を復元する」で、もう一度お支払いせずに使えます。</p></details>
+<details><summary>iCloud のバックアップには入りますか？</summary><p>iPhone 本体のバックアップを使っている場合、アプリの記録もそのバックアップに含まれることがあります。これはあなたの Apple アカウントの中に保存されるもので、当方には届きません。</p></details>
+<details><summary>ダウンロード数や売上は見ていますか？</summary><p>はい。Apple がまとめた件数（何件ダウンロードされたか、何件購入されたか）だけを見ています。誰がダウンロード・購入したかは、当方にはわかりません。</p></details>
+<details><summary id="site">このサイトでは何か記録していますか？</summary><p>ページを良くするため、見られたページや、どこから来たかを数えています。Cookie などの識別子は使わず、IP アドレスも保存しないため、特定の人を追いかけることはできません。くわしくは<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p></details>
+</div>
+
+<h2 class="section-title">安心して、まずは無料で</h2>
+<p>基本は無料。全部使うなら<b>買い切り ¥800</b>。月額料金や広告はありません。</p>
+{stores("safety")}
+<p class="muted"><a href="/hunting/">{APP}のくわしい紹介</a>　<a href="/privacy/">プライバシーポリシー</a>　<a href="/support/">サポート</a></p>
 """),
 "/news/": ("更新情報", f"{BRAND}のアプリのリリース・アップデート・修正のお知らせ。", f"""
 {head("NEWS", "更新情報", "アプリのリリース、新しい機能、不具合の修正をお知らせします。")}
