@@ -7,6 +7,7 @@ from urllib.parse import quote
 from taiken import pages as taiken_pages
 from taiken import latest_block as taiken_block
 from market import home
+from flags import KARIMAP_LIVE, KARIMAP_DATE
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAND = "Kurumi Factory"
@@ -32,6 +33,8 @@ NEWS = [
     ("2026-11-29", "info", "かりべん", "iPhone・iPad 版を App Store の審査に提出しました。公開したら、ここでお知らせします。"),
     ("2026-11-19", "info", "", "公式サイトを公開しました。狩猟アプリは iPhone・iPad・Android 向けに準備中です。"),
 ]
+if KARIMAP_LIVE:
+    NEWS.insert(0, (KARIMAP_DATE, "release", "かりまぷ", "狩猟の地図・記録アプリ「かりまぷ」の iPhone・iPad 版を App Store で公開しました。いる場所が区域の中か外か、銃猟できる時間の残りをひと目で。安全に関わる機能はずっと無料、全部使うなら買い切り ¥800 です。<a href=\"/map/\">かりまぷの紹介 →</a>"))
 TAG_LABEL = {"release": "リリース", "update": "アップデート", "fix": "修正", "info": "お知らせ"}
 
 
@@ -46,19 +49,20 @@ def news_list(items):
 
 
 # ページごとの共有画像（SNS・チャットに貼ったときの絵）。無いページはアプリ紹介の絵
-OG = {"/": "og-top.png", "/hunting/": "og-hunting.png"}
+OG = {"/": "og-top.png", "/hunting/": "og-hunting.png", "/map/": "og-karimap.png"}
 
 
-def phone(name, cls="", alt=""):
+def phone(name, cls="", alt="", d="hunting"):
     eager = cls in ("back", "front")  # 最初に見える画面はすぐ読む
-    """端末の枠つきの画面（assets/img/hunting/<name>.webp、640x1391）"""
-    return (f'<div class="phone {cls}"><img src="/assets/img/hunting/{name}.webp" width="640" height="1391" '
+    """端末の枠つきの画面（assets/img/<d>/<name>.webp、640x1391。かりまぷは d="karimap"）"""
+    return (f'<div class="phone {cls}"><img src="/assets/img/{d}/{name}.webp" width="640" height="1391" '
             f'loading="{"eager" if eager else "lazy"}" decoding="async" alt="{alt}"></div>')
 
 
 STORES = stores("hunting_hero")
 # iPhone の Safari で、アプリ紹介のページの上に「入手」の帯を出す（Apple の標準機能）
 APP_BANNER = '\n<meta name="apple-itunes-app" content="app-id=6839119812">'
+APP2_BANNER = '\n<meta name="apple-itunes-app" content="app-id=6849407191">'
 
 
 # CSS を変えたら URL も変わるように（古い見た目が残らないよう、中身の指紋を付ける）
@@ -85,7 +89,7 @@ def layout(title, desc, body, path):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://kurumifactory.com{quote(path)}"><meta property="og:type" content="website">
 <meta property="og:image" content="https://kurumifactory.com/assets/img/{og}"><meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">{APP_BANNER if path.startswith("/hunting/") else ""}
+<meta name="color-scheme" content="light dark">{APP_BANNER if path.startswith("/hunting/") else (APP2_BANNER if path.startswith("/map/") else "")}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script src="/assets/theme.js"></script>
@@ -493,6 +497,122 @@ PAGES = {
 </article>
 """),
 }
+
+def m(name, cls="", alt=""):
+    """かりまぷの画面（assets/img/karimap/）"""
+    return phone(name, cls, alt, d="karimap")
+
+
+# かりまぷの紹介ページ（KARIMAP_LIVE のときだけ出す）
+KARIMAP_PAGE = (APP2, "狩猟の地図・記録アプリ。いる場所が鳥獣保護区などの区域の中か外か、銃猟できる時間の残りをひと目で。省電力の記録とメモ、GPX のルート、実包の帳簿、ハンターマップの見方の講座、圏外に備える地図の保存まで。会員登録なし・位置は端末の中だけ。", f"""
+<!--BAND-->
+<div class="wrap hero">
+<div class="hero-text">
+<span class="eyebrow"><img src="/assets/img/karimapu-icon.webp" width="44" height="44" alt="">{APP2}｜狩猟の地図・記録</span>
+<h1>ここで撃てる？を、<br><em>山の中ですぐ確かめる。</em></h1>
+<p class="lead">いる場所が鳥獣保護区などの区域の中か外か、銃猟できる時間はあと何分か。<br>歩いた道すじ、その場のメモ、実包の帳簿まで、これひとつで。</p>
+{stores("map_hero", "appstore-map")}
+<p class="muted">iPhone・iPad 版を公開しました。Android 版は準備中です。</p>
+<div class="hero-stats">
+<div><b>7<small>種</small></b><span>押すだけのマーク</span></div>
+<div><b>18<small>項目</small></b><span>見方の講座</span></div>
+<div><b>0<small>件</small></b><span>送る位置情報</span></div>
+<div><b>{PRICE}</b><span>買い切り</span></div>
+</div>
+</div>
+<div class="hero-phones">{m("record", "back", "記録中の画面。区域の外・銃猟できる時間")}{m("map", "front", "地図の画面。区域の中か外かを上に表示")}</div>
+</div>
+<!--/BAND-->
+
+<h2 class="section-title">こんな方に</h2>
+<ul class="checks">
+<li>銃猟・わな猟に出る方、これから猟期を迎える新米ハンターの方</li>
+<li>鳥獣保護区や銃猟禁止区域の境目を、紙の地図だけで判断するのが不安な方</li>
+<li>見回りや猟の記録、実包の帳簿を、スマホでまとめたい方</li>
+</ul>
+
+<h2 class="section-title">できること</h2>
+<div class="features">
+<section class="feature">
+<div><span class="f-kicker">ここで撃てる？・無料</span>
+<h3>区域の中か外か、<br>画面の上に大きく。</h3>
+<p>現在地が鳥獣保護区・銃猟禁止区域などの中か外かと、日の出から日の入りまでの銃猟できる時間の残りを、地図の上にいつも表示します。</p>
+<ul><li>区域に近づくと、振動と通知で知らせる（画面を消していても）</li><li>区域を押すと、その区域でできること・できないこと</li></ul></div>
+<div class="f-shot">{m("map", "", "地図の画面。区域の外・銃猟できる時間")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">省電力の記録とメモ・無料</span>
+<h3>歩いた道すじと、<br>その場で気づいたこと。</h3>
+<p>10m 動いたときだけ位置を残すので、電池の減りを抑えて記録できます。記録中は大きな「メモ」ボタン。足跡・フン・ぬた場などは押すだけで残せます。</p>
+<ul><li>獲物・痕跡・わな・止め刺し・駐車・危険・メモの7種類のマーク</li><li>電波のない山でも記録できる</li></ul></div>
+<div class="f-shot">{m("memo", "", "いまの場所にメモを残す画面")}</div>
+</section>
+<section class="feature">
+<div><span class="f-kicker">記録の詳細</span>
+<h3>道のり・上り下り・<br>残したマークを一覧に。</h3>
+<p>記録ごとに、道のり・時間・上り下りと、その日のメモ、残したマークを時刻つきで。次の見回りの計画に使えます。</p>
+<ul><li>歩いた記録は GPX で書き出し（買い切り）</li></ul></div>
+<div class="f-shot">{m("detail", "", "記録の詳細の画面")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">ルート・1本目は無料</span>
+<h3>家で作ったルートと、<br>通る区域がわかる。</h3>
+<p>パソコンなどで作った GPX・KML のルートを取り込むと、地図に線で表示。その線が通る区域と、区域の中を通る長さがすぐ分かります。地図を押して描くこともできます。</p></div>
+<div class="f-shot">{m("route", "", "ルートを地図に表示した画面")}</div>
+</section>
+<section class="feature">
+<div><span class="f-kicker">実包の帳簿</span>
+<h3>撃った・買ったを、<br>その場で記入。</h3>
+<p>手持ちの数は自動で計算。実包の種類ごとの表にして、A4 で印刷・PDF・CSV にできます（買い切り）。繰り越し・受け入れ・払い出し・残数まで自動で、書きもれには印が付きます。</p>
+<ul><li>帳簿の形式は決まっていません。受け付けるかは所轄の警察署の判断のため、はじめて使うときは確かめてください</li></ul></div>
+<div class="f-shot">{m("ledger", "", "印刷用の帳簿の画面")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">ハンターマップの見方・6章18項目</span>
+<h3>位置図の読み方を、<br>実際の地図で学ぶ。</h3>
+<p>ハンターマップ（鳥獣保護区等位置図）とは何か、区域の種類と色、区域の外の決まり、境目の読み方、等高線、現地での確かめ方まで。第1〜3章は無料です。</p></div>
+<div class="f-shot">{m("learn", "", "ハンターマップの見方の講座")}</div>
+</section>
+</div>
+<div class="minis">
+<div class="mini"><span class="ico">🗺️</span><b>県のハンターマップ</b><p>配信している県は区域のデータをダウンロード。まだの県も、県の位置図（PDF）を地図に重ねて使えます。</p></div>
+<div class="mini"><span class="ico">📴</span><b>圏外に備える</b><p>範囲を選んで地図を端末に保存。電波のない山でも見られます（買い切り）。</p></div>
+<div class="mini"><span class="ico">🎒</span><b>持ち物チェック</b><p>出かける前の確認。法令で決まっている物に印。</p></div>
+<a class="mini link" href="/privacy/#karimap"><span class="ico">🔒</span><b>位置は端末の中だけ</b><p>会員登録なし。位置・道すじ・メモ・帳簿を当方に送りません。くわしく →</p></a>
+</div>
+
+<div class="safe-strip"><b>🔒 会員登録なし・追跡なし・広告なし。</b>位置・道すじ・メモ・帳簿は端末の中だけに保存し、当方のサーバーには送りません。<a href="/privacy/#karimap">プライバシーポリシー →</a></div>
+<h2 class="section-title">無料と買い切り</h2>
+<p>安全に関わる機能は、ずっと無料です。全部使うなら、買い切り {PRICE}。<b>月額料金（サブスクリプション）や広告はありません。</b></p>
+<table class="compare">
+<thead><tr><th></th><th>無料</th><th>すべて使える（買い切り {PRICE}）</th></tr></thead>
+<tbody>
+<tr><th>ここで撃てる？・区域の知らせ</th><td>使えます</td><td class="paid">使えます</td></tr>
+<tr><th>記録とメモ・7種類のマーク</th><td>使えます</td><td class="paid">使えます</td></tr>
+<tr><th>県の区域データ</th><td>使えます</td><td class="paid">使えます</td></tr>
+<tr><th>ルートの取り込み</th><td>1本まで</td><td class="paid">何本でも・GPX の書き出し</td></tr>
+<tr><th>実包の帳簿</th><td>記入と手持ちの計算</td><td class="paid">A4 印刷・PDF・CSV</td></tr>
+<tr><th>ハンターマップの見方</th><td>第1〜3章</td><td class="paid">全6章と修了テスト</td></tr>
+<tr><th>地図の保存（圏外用）・位置図の重ね合わせ</th><td>—</td><td class="paid">使えます</td></tr>
+<tr><th>持ち物チェック</th><td>使えます</td><td class="paid">使えます</td></tr>
+</tbody>
+</table>
+<p class="muted">購入は App Store を通して行います。機種変更や再インストールのあとは、アプリの「購入を復元する」で、もう一度お支払いせずに使えます。</p>
+
+<h2 class="section-title">ご注意</h2>
+<p class="muted">区域の表示は参考です。鳥獣保護区などは毎年見直されます。出猟の前に、必ず県の最新の鳥獣保護区等位置図・告示と、現地の標識で確かめてください。銃猟できる時間は、日の出・日の入りの計算による目安です。GPS を記録しながら使うと、電池の減りが早くなることがあります。</p>
+<p class="muted">地図：地理院タイル（国土地理院）。<a href="/support/#karimap">よくある質問</a>　<a href="/privacy/#karimap">プライバシーポリシー</a>　<a href="/terms/">利用規約</a></p>
+
+<h2 class="section-title">狩猟免許の勉強は「{APP}」で</h2>
+<p>姉妹アプリの{APP}は、狩猟免許・猟銃講習の問題集です。取得までの手続きと期限もまとめています。<a href="/hunting/">{APP}の紹介を見る →</a></p>
+
+<h2 class="section-title">このアプリの更新情報</h2>
+{news_list([n for n in NEWS if n[2] == APP2][:5])}
+<p><a href="/news/">すべての更新情報 →</a></p>
+""")
+if KARIMAP_LIVE:
+    PAGES["/map/"] = KARIMAP_PAGE
+
 
 PAGES.update(lp_pages(APP))
 PAGES.update(taiken_pages(cta(APP, c="taiken")))  # 体験記（記事があるときだけ）

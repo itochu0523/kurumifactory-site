@@ -50,9 +50,9 @@ def shot(name, alt="", eager=False):
 GO = os.environ.get("KF_STATS", "https://kf-insights.kurumifactory-insights.workers.dev")
 
 
-def stores(c):
-    """ストアのボタン。c = 置き場所の名前（計測のキャンペーン名）"""
-    return (f'<div class="stores"><a class="store live" href="{GO}/go/appstore?s=site&amp;c={c}">'
+def stores(c, key="appstore"):
+    """ストアのボタン。c = 置き場所の名前（計測のキャンペーン名）、key = 計測リンクの行き先（かりまぷは appstore-map）"""
+    return (f'<div class="stores"><a class="store live" href="{GO}/go/{key}?s=site&amp;c={c}">'
             '<span class="s-txt"><small>ダウンロード</small>App Store</span></a>'
             '<span class="store" aria-disabled="true"><span class="s-txt"><small>準備中</small>Google Play</span></span></div>')
 
