@@ -584,3 +584,13 @@ nav a[aria-current=page]{color:var(--text);font-weight:700;box-shadow:inset 0 -2
 @media (max-width:640px){.kari-icons.big img{width:68px;height:68px;border-radius:17px}
   .kari-card{grid-template-columns:1fr}.kari-char{justify-content:flex-start;padding:20px 24px 0;font-size:72px;background:none}
   .kari-body{padding:8px 22px 24px}.kari-card h3{font-size:21px}}
+/* 更新し続ける約束（/kari/） */
+.kari-update{margin:28px 0 8px;border-radius:28px;padding:30px 30px 22px;background:radial-gradient(90% 140% at 100% 0%,rgba(255,194,26,.2),transparent 60%),linear-gradient(140deg,#20232b,#121418);color:var(--on-ink)}
+.kari-update .k{font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--yellow)}
+.kari-update h2{margin:4px 0 6px;font-size:26px;font-weight:900;line-height:1.4}
+.kari-update>p{margin:0 0 14px;color:var(--on-ink-sub)}
+.kari-update ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.kari-update li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px}
+.kari-update b{display:block;color:var(--yellow);font-size:16px}
+.kari-update li span{display:block;color:var(--on-ink-sub);font-size:14px;line-height:1.65;margin-top:4px}
+@media (max-width:640px){.kari-update{padding:24px 20px 18px}.kari-update h2{font-size:21px}}
