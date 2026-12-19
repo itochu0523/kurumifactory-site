@@ -33,6 +33,9 @@ STATUS = {"live": ("公開中", "live"), "soon": ("準備中", "soon")}
 
 
 def go(c, key="appstore"):
+    """ストアへの計測リンク。かりまぷは置き場所の名前に _map を付けて、かりべんと分ける"""
+    if key != "appstore":
+        c += "_map"
     return f"{GO}/go/{key}?s=site&amp;c={c}"
 
 
