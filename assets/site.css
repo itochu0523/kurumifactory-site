@@ -594,3 +594,4 @@ nav a[aria-current=page]{color:var(--text);font-weight:700;box-shadow:inset 0 -2
 .kari-update b{display:block;color:var(--yellow);font-size:16px}
 .kari-update li span{display:block;color:var(--on-ink-sub);font-size:14px;line-height:1.65;margin-top:4px}
 @media (max-width:640px){.kari-update{padding:24px 20px 18px}.kari-update h2{font-size:21px}}
+.kari-update li a{color:var(--yellow)}
