@@ -29,6 +29,9 @@ APPS = [
 ]
 if not KARIMAP_LIVE:  # 準備中のあいだは名前とアイコンだけ
     APPS[-1].update(sub="かりべんの姉妹アプリ")
+# 3 本目：本の管理と、テーマで読む読書（かりシリーズ。準備中）
+APPS.append(dict(key="karimichi", name="かりみち", sub="本の管理と、テーマで読む読書", icon="karimichi-icon.webp",
+                 status="soon", page=None, platforms="", shots=[], features=[], price=""))
 STATUS = {"live": ("公開中", "live"), "soon": ("準備中", "soon")}
 
 
@@ -66,7 +69,7 @@ def tile(a, i):
         cover = f'<a class="mk-cover" href="{a["page"]}" data-sheet="{a["key"]}" aria-label="{a["name"]}の詳細を見る"></a>'
         btn = f'<a class="mk-btn" href="{go("top_tile", a.get("go", "appstore"))}">入手</a>'
     else:
-        cover = f'<a class="mk-cover" href="#next" aria-label="{a["name"]}（準備中）"></a>'
+        cover = f'<a class="mk-cover" href="/kari/" aria-label="{a["name"]}（準備中）"></a>'
         btn = '<span class="mk-btn">準備中</span>'
     return f"""<article class="mk-tile {a['status']} rv" style="--d:{i * 80}ms">{cover}
 <img src="/assets/img/{a['icon']}" width="76" height="76" alt="">
@@ -75,12 +78,13 @@ def tile(a, i):
 {btn}</article>"""
 
 
-def next_card(a):
-    """準備中のアプリ（名前とアイコンだけ。中身は出さない）"""
-    return f"""<section class="mk-next rv" id="next">
+def series_card():
+    """かりシリーズへの入口（3 本のアイコンを並べる）"""
+    icons = "".join(f'<img src="/assets/img/{a["icon"]}" width="64" height="64" alt="{a["name"]}">' for a in APPS)
+    return f"""<section class="mk-next kari-band rv" id="next">
 <svg class="mk-route" viewBox="0 0 420 200" aria-hidden="true"><path d="M10 180 C 80 170, 90 110, 160 118 S 250 60, 300 80 S 380 40, 410 20"/></svg>
-<img src="/assets/img/{a['icon']}" width="104" height="104" alt="">
-<div><span class="k">NEXT APP</span><h3>{a['name']}</h3><p>ただいま準備中です。公開したら<a href="/news/">更新情報</a>と note でお知らせします。</p></div>
+<div class="kari-icons">{icons}</div>
+<div><span class="k">KARI SERIES</span><h3>かりシリーズ</h3><p>山に入る前の勉強から、猟場の地図、読書まで。3 本でひとつながりに使えます。<a href="/kari/">かりシリーズを見る →</a></p></div>
 </section>"""
 
 
@@ -118,7 +122,6 @@ d.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else d.querySele
 def home(extra):
     """TOP の本文。extra = 約束・note・更新情報など、パネルの下に置く部分"""
     live = [a for a in APPS if a["status"] == "live"]
-    soon = [a for a in APPS if a["status"] == "soon"]
     return f"""<!--BAND-->
 <div class="wrap mk-top">
 <span class="eyebrow">KURUMI FACTORY · APPS</span>
@@ -129,7 +132,7 @@ def home(extra):
 <!--/BAND-->
 <div class="mk-sec-h"><h2>アプリ</h2><span>{len(APPS)} 本</span></div>
 <div class="mk-grid">{"".join(tile(a, i) for i, a in enumerate(APPS))}</div>
-{"".join(next_card(a) for a in soon)}
+{series_card()}
 {extra}
 {"".join(sheet(a) for a in live)}
 {SCRIPT}"""

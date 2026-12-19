@@ -7,6 +7,7 @@ from urllib.parse import quote
 from taiken import pages as taiken_pages
 from taiken import latest_block as taiken_block
 from market import home
+from kari import page as kari_page
 from flags import KARIMAP_LIVE, KARIMAP_DATE
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -103,7 +104,7 @@ def layout(title, desc, body, path):
 <main><div class="wrap">
 {body}
 </div></main>
-<footer><div class="wrap"><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/safety/">安心への取り組み</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/legal/">特定商取引法に基づく表記</a><a href="{NOTE_HOME}" target="_blank" rel="noopener">note</a>
+<footer><div class="wrap"><a href="/kari/">かりシリーズ</a><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/safety/">安心への取り組み</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/legal/">特定商取引法に基づく表記</a><a href="{NOTE_HOME}" target="_blank" rel="noopener">note</a>
 <p>&copy; 2026 {BRAND}</p></div></footer>
 </body></html>
 """
@@ -614,6 +615,7 @@ if KARIMAP_LIVE:
     PAGES["/map/"] = KARIMAP_PAGE
 
 
+PAGES["/kari/"] = kari_page()  # かりシリーズの親ページ
 PAGES.update(lp_pages(APP))
 PAGES.update(taiken_pages(cta(APP, c="taiken")))  # 体験記（記事があるときだけ）
 
