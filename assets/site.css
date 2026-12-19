@@ -548,3 +548,10 @@ nav a[aria-current=page]{color:var(--text);font-weight:700;box-shadow:inset 0 -2
 .safe-data th{width:42%}
 @media (max-width:720px){.safe-doc{padding:4px 18px}.safe-data th,.safe-data td{display:block;width:auto;border:0;padding:4px 16px}.safe-data thead{display:none}.safe-data tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.safe-data tr:last-child{border-bottom:0}}
 .safe-parts{grid-template-columns:repeat(5,1fr)}@media (max-width:900px){.safe-parts{grid-template-columns:repeat(2,1fr)}}
+
+/* 特定商取引法に基づく表記（/legal/） */
+.spec{width:100%;border-collapse:collapse;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec th,.spec td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.8}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.spec th{width:30%;font-weight:700;color:var(--sub)}
+@media (max-width:720px){.spec th,.spec td{display:block;width:auto;white-space:normal}.spec th{border-bottom:0;padding-bottom:0;font-size:13px}.spec td{padding-top:4px}}
