@@ -554,6 +554,16 @@ KARIMAP_PAGE = (APP2, "猟場は、誰にも渡さない。狩猟者のための
 </ol>
 </section>
 
+<section class="km-show rv">
+<span class="k">THE MAP</span>
+<h2>山の中で、読める地図。</h2>
+<p>区域を色分けで重ね、等高線で尾根と谷が読める。家で引いたルートは、通る区域と一緒にひと目で。</p>
+<div class="km-show-pair">
+<figure><img src="/assets/img/karimap/ipad/01_map.webp" width="900" height="1200" loading="lazy" alt="地図の画面。区域の外・銃猟できる時間と、歩いた道すじ"></figure>
+<figure><img src="/assets/img/karimap/ipad/05_route.webp" width="900" height="1200" loading="lazy" alt="家で作ったルートを地図に重ねた画面"></figure>
+</div>
+</section>
+
 <h2 class="section-title">できること</h2>
 <div class="features">
 <section class="feature">
@@ -605,6 +615,23 @@ KARIMAP_PAGE = (APP2, "猟場は、誰にも渡さない。狩猟者のための
 <div class="mini"><span class="ico">📴</span><b>圏外に備える</b><p>範囲や県全体の地図を端末に保存。電波のない山でも見られます（買い切り）。</p></div>
 <div class="mini"><span class="ico">📚</span><b>見方の講座</b><p>6章18項目。境目の読み方・等高線・現地での確かめ方と、修了テスト。</p></div>
 </div>
+
+<section class="km-gallery rv">
+<span class="k">iPhone ・ iPad</span>
+<h2>iPad なら、もっと大きな地図で。</h2>
+<p class="muted">家で iPad を使ってルートを練り、山では iPhone で。どちらも同じアプリです（記録は端末ごとに保存）。</p>
+<div class="km-strip">
+<img src="/assets/img/karimap/ipad/01_map.webp" width="900" height="1200" loading="lazy" alt="ここで撃てる？がひと目でわかる">
+<img src="/assets/img/karimap/ipad/05_route.webp" width="900" height="1200" loading="lazy" alt="家で作ったルートを地図に重ねる">
+<img src="/assets/img/karimap/ipad/02_record.webp" width="900" height="1200" loading="lazy" alt="省電力の記録">
+<img src="/assets/img/karimap/ipad/03_memo.webp" width="900" height="1200" loading="lazy" alt="その場でメモ">
+<img src="/assets/img/karimap/ipad/04_detail.webp" width="900" height="1200" loading="lazy" alt="記録の詳細">
+<img src="/assets/img/karimap/ipad/06_ledger.webp" width="900" height="1200" loading="lazy" alt="実包の帳簿">
+<img src="/assets/img/karimap/ipad/08_topic.webp" width="900" height="1200" loading="lazy" alt="等高線で地形を読む">
+<img src="/assets/img/karimap/ipad/07_learn.webp" width="900" height="1200" loading="lazy" alt="ハンターマップの見方">
+<img src="/assets/img/karimap/ipad/09_plan.webp" width="900" height="1200" loading="lazy" alt="無料と買い切り">
+</div>
+</section>
 
 <section class="km-forever rv">
 <span class="k">BUY ONCE, HUNT FOR YEARS</span>
