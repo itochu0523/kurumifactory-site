@@ -7,6 +7,11 @@ SITE=/Users/ito_1/dev/kurumifactory-site
 cd "$SITE"
 if grep -q '^KARIMAP_LIVE = True' tools/flags.py; then echo "ALREADY"; exit 0; fi
 NOW=$(curl -fsS "https://itunes.apple.com/lookup?id=6849407191&country=jp" | python3 -c 'import json,sys;r=json.load(sys.stdin)["results"];print(r[0]["version"] if r else "")')
+# 公開 API は数時間遅れることがあるので、App Store の製品ページが開ければ配信中とみなす
+if [ -z "$NOW" ]; then
+  PAGE=$(curl -fsSL -A "Mozilla/5.0" "https://apps.apple.com/jp/app/id6849407191" || true)
+  case "$PAGE" in *"<title>"*"かりまぷ"*) NOW="1.0.0" ;; esac
+fi
 if [ -z "$NOW" ]; then echo "WAITING"; exit 0; fi
 git checkout -q main
 git pull -q --rebase
