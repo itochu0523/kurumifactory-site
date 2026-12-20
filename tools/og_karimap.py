@@ -25,7 +25,7 @@ def phone(bg, name, x, y, w, angle):
     bg.paste(frame, (x, y), frame)
 
 
-def main():
+def main(out=None, label="App Store で公開中"):
     bg = Image.new("RGB", (W, H), INK)
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(glow).ellipse((W * .5, -H * .5, W * 1.3, H * .8), fill=(*YELLOW, 80))
@@ -41,19 +41,19 @@ def main():
     bg.paste(im, (x, 70), im)
     d.text((x + 104, 78), "かりまぷ", font=ImageFont.truetype(BOLD, 40), fill=WHITE)
     d.text((x + 106, 128), "狩猟の地図・記録", font=ImageFont.truetype(MID, 22), fill=SUB)
-    f = ImageFont.truetype(BOLD, 64)
-    for i, (t, c) in enumerate([("ここで撃てる？を、", WHITE), ("山の中で", YELLOW), ("すぐ確かめる。", YELLOW)]):
-        d.text((x, 200 + i * 86), t, font=f, fill=c)
+    f = ImageFont.truetype(BOLD, 76)
+    for i, (t, c) in enumerate([("猟場は、", WHITE), ("誰にも渡さない。", YELLOW)]):
+        d.text((x, 196 + i * 100), t, font=f, fill=c)
     fs = ImageFont.truetype(MID, 24)
-    d.text((x, 480), "区域の中か外か・銃猟できる時間の残り・記録とメモ", font=fs, fill=SUB)
+    d.text((x, 420), "ここで撃てる？・ルート・持ち物・実包の帳簿", font=fs, fill=WHITE)
+    d.text((x, 458), "会員登録なし・記録は端末の中だけ・更新は無料", font=ImageFont.truetype(MID, 21), fill=SUB)
     fb = ImageFont.truetype(BOLD, 24)
-    label = "App Store で公開中"
     w = d.textlength(label, font=fb) + 44
     d.rounded_rectangle((x, 534, x + w, 580), 23, fill=YELLOW)
     d.text((x + 22, 542), label, font=fb, fill=INK)
-    out = ROOT / "assets/img/og-karimap.png"
+    out = out or ROOT / "assets/img/og-karimap.png"
     bg.save(out, optimize=True)
-    print(out.relative_to(ROOT), out.stat().st_size // 1024, "KB")
+    print(out, Path(out).stat().st_size // 1024, "KB")
 
 
 if __name__ == "__main__":
