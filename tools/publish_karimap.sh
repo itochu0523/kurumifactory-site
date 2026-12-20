@@ -21,7 +21,7 @@ grep -q '^KARIMAP_LIVE = True' tools/flags.py || { echo "ERROR flags.py を書�
 # TOP の共有画像（かりまぷを「公開中」に）とページを作り直す
 (cd tools && python3 -B og_top.py >/dev/null)
 python3 -B tools/build.py >/dev/null
-git add tools/flags.py assets/img/og-top.png index.html map news hunting support privacy terms legal safety sitemap.xml robots.txt
+git add tools/flags.py assets/img/og-top.png index.html map news hunting kari support privacy terms legal safety sitemap.xml robots.txt
 git commit -q -F - <<EOF
 かりまぷの公開に合わせて紹介ページと更新情報を出す
 
