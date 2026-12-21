@@ -505,12 +505,12 @@ def m(name, cls="", alt=""):
 
 
 # かりまぷの紹介ページ（KARIMAP_LIVE のときだけ出す）
-KARIMAP_PAGE = (APP2, "猟場は、誰にも渡さない。狩猟者のための地図・記録アプリ。いる場所が鳥獣保護区などの中か外か、銃猟できる時間の残りをひと目で。ルート・持ち物・実包の帳簿まで。会員登録なし・記録は端末の中だけ。買い切りでアップデートは無料。", f"""
+KARIMAP_PAGE = (APP2, "猟場は、あなただけのもの。狩猟者のための地図・記録アプリ。いる場所が鳥獣保護区などの中か外か、銃猟できる時間の残りをひと目で。ルート・持ち物・実包の帳簿まで。会員登録なし・記録は端末の中だけ。買い切りでアップデートは無料。", f"""
 <!--BAND-->
 <div class="wrap hero">
 <div class="hero-text">
 <span class="eyebrow"><img src="/assets/img/karimapu-icon.webp" width="44" height="44" alt="">{APP2}｜狩猟の地図・記録</span>
-<h1>猟場は、<br>誰にも渡さない。<br><em>ここで撃てる？も、<br>ひと目で。</em></h1>
+<h1>猟場は、<br>あなただけのもの。<br><em>ここで撃てる？も、<br>ひと目で。</em></h1>
 <p class="lead">狩猟者が、猟に出るたびに開くための地図アプリです。<br>区域の中か外か、銃猟できる時間の残り、ルート、持ち物、実包の帳簿まで。<br>あなたが歩いた道すじは、あなたの iPhone の外へ出ません。</p>
 {stores("map_hero", "appstore-map")}
 <p class="muted">iPhone・iPad 版を公開しました。Android 版は準備中です。</p>

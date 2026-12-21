@@ -41,9 +41,9 @@ def main(out=None, label="App Store で公開中"):
     bg.paste(im, (x, 70), im)
     d.text((x + 104, 78), "かりまぷ", font=ImageFont.truetype(BOLD, 40), fill=WHITE)
     d.text((x + 106, 128), "狩猟の地図・記録", font=ImageFont.truetype(MID, 22), fill=SUB)
-    f = ImageFont.truetype(BOLD, 76)
-    for i, (t, c) in enumerate([("猟場は、", WHITE), ("誰にも渡さない。", YELLOW)]):
-        d.text((x, 196 + i * 100), t, font=f, fill=c)
+    f = ImageFont.truetype(BOLD, 62)
+    for i, (t, c) in enumerate([("猟場は、", WHITE), ("あなただけのもの。", YELLOW)]):
+        d.text((x, 214 + i * 86), t, font=f, fill=c)
     fs = ImageFont.truetype(MID, 24)
     d.text((x, 420), "ここで撃てる？・ルート・持ち物・実包の帳簿", font=fs, fill=WHITE)
     d.text((x, 458), "会員登録なし・記録は端末の中だけ・更新は無料", font=ImageFont.truetype(MID, 21), fill=SUB)
