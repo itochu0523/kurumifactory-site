@@ -4,7 +4,7 @@
 アプリを足すときは APPS に 1 件足す。"""
 from html import escape
 
-from flags import KARIMAP_LIVE
+from flags import KARIMAP_LIVE, KARIMICHI_LIVE
 from lp import GO  # 計測リンクの入口を共通に
 
 # アプリの台帳。status: live=公開中 / soon=準備中（中身は出さない）
@@ -29,16 +29,25 @@ APPS = [
 ]
 if not KARIMAP_LIVE:  # 準備中のあいだは名前とアイコンだけ
     APPS[-1].update(sub="かりべんの姉妹アプリ")
-# 3 本目：本の管理と、テーマで読む読書（かりシリーズ。準備中）
+# 3 本目：本の管理と、テーマで読む読書（かりシリーズ）
 APPS.append(dict(key="karimichi", name="かりみち", sub="本の管理と、テーマで読む読書", icon="karimichi-icon.webp",
                  status="soon", page=None, platforms="", shots=[], features=[], price=""))
+if KARIMICHI_LIVE:
+    APPS[-1].update(
+        status="live", page="/michi/", platforms="iPhone・iPad", img="karimichi", go="appstore-michi",
+        shots=[("photo", "撮って抜き書き"), ("map", "読書の地図"), ("shelf", "背表紙の本棚"), ("theme", "テーマで読む"),
+               ("note", "ノートの文字起こし"), ("memo", "メモ"), ("stats", "読書の記録"), ("plan", "無料と買い切り")],
+        features=["ページを撮って、残したい一節を指でなぞるだけ", "読んだ道のりが 1 枚の「読書の地図」に",
+                  "問いに向けて、本を読む順に並べるテーマ", "背表紙が並ぶ本棚。バーコードで本を追加",
+                  "読んだ冊数とページのグラフ", "ほかの読書記録の CSV を取り込み"],
+        price="書斎・メモ・今年の記録はずっと無料。全部使うなら買い切り ¥800（サブスク・広告なし）")
 STATUS = {"live": ("公開中", "live"), "soon": ("準備中", "soon")}
 
 
 def go(c, key="appstore"):
-    """ストアへの計測リンク。かりまぷは置き場所の名前に _map を付けて、かりべんと分ける"""
+    """ストアへの計測リンク。かりべん以外は置き場所の名前に _map / _michi を付けて分ける"""
     if key != "appstore":
-        c += "_map"
+        c += "_" + key.removeprefix("appstore-")
     return f"{GO}/go/{key}?s=site&amp;c={c}"
 
 

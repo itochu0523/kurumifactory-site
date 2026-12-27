@@ -1,5 +1,6 @@
 """かりシリーズのページ（/kari/）。かりべん・かりまぷ・かりみちの 3 本を「取る・出る・深める」でつなげて紹介する親ページ。
 アプリの台帳は market.APPS を使う（公開・準備中の切り替えもそちらに従う）。"""
+from flags import KARIMICHI_LIVE
 from market import APPS, tile
 
 # 3 本のつながり。字＝大きく出す 1 文字、動詞、アプリ、ひとこと、できること
@@ -27,6 +28,9 @@ LINKS = [
     ("かりまぷで歩いた", "山と獲物の記録", "かりみちで、本を読んで振り返る"),
     ("かりみちで読んだ", "猟法・獲物・山の知識", "次の猟期の判断に生かす"),
 ]
+
+
+SOON = "" if KARIMICHI_LIVE else '<p class="muted">かりみちは準備中です。公開したら<a href="/news/">更新情報</a>と note でお知らせします。</p>\n'
 
 
 def _app(key):
@@ -88,8 +92,7 @@ def page():
 <div class="mini"><span class="ico">🦌</span><b>同じ考え方でつくる</b><p>3 本とも同じ色と操作。ひとつ覚えれば、ほかもすぐ使えます。</p></div>
 <div class="mini"><span class="ico">✉️</span><b>きちんとお返事</b><p>お問い合わせには、通常3営業日以内にお返事します。<a href="/support/">サポート</a></p></div>
 </div>
-<p class="muted">かりみちは準備中です。公開したら<a href="/news/">更新情報</a>と note でお知らせします。</p>
-<script>
+{SOON}<script>
 (function(){{var d=document;d.documentElement.classList.add('js');if(!('IntersectionObserver' in window)){{d.querySelectorAll('.rv').forEach(function(el){{el.classList.add('in')}});return}}
 var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('in');io.unobserve(x.target)}}}})}},{{threshold:.12}});
 d.querySelectorAll('.rv').forEach(function(el){{io.observe(el)}})}})();

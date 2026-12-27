@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from flags import KARIMAP_LIVE
+from flags import KARIMAP_LIVE, KARIMICHI_LIVE
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1200, 630
@@ -13,6 +13,8 @@ BOLD = "/System/Library/Fonts/ヒラギノ角ゴシック W8.ttc"
 MID = "/System/Library/Fonts/ヒラギノ角ゴシック W5.ttc"
 ICONS = [(Path("/Users/ito_1/dev/hunting-app/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png"), "かりべん", "公開中"),
          (Path("/Users/ito_1/dev/hunting-map/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png"), "かりまぷ", "公開中" if KARIMAP_LIVE else "準備中")]
+if KARIMICHI_LIVE:
+    ICONS.append((Path("/Users/ito_1/dev/yorimichi/app/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png"), "かりみち", "公開中"))
 
 
 def rounded(im, r):
@@ -49,6 +51,8 @@ def main():
 
     icon(bg, ICONS[0][0], 760, 120, 230, 8)
     icon(bg, ICONS[1][0], 940, 250, 190, -7)
+    if len(ICONS) > 2:
+        icon(bg, ICONS[2][0], 770, 370, 160, -4)
 
     d = ImageDraw.Draw(bg)
     x = 70

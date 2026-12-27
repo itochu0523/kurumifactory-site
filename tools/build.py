@@ -8,7 +8,7 @@ from taiken import pages as taiken_pages
 from taiken import latest_block as taiken_block
 from market import home
 from kari import page as kari_page
-from flags import KARIMAP_LIVE, KARIMAP_DATE
+from flags import KARIMAP_LIVE, KARIMAP_DATE, KARIMICHI_LIVE, KARIMICHI_DATE
 
 ROOT = Path(__file__).resolve().parent.parent
 BRAND = "Kurumi Factory"
@@ -37,6 +37,8 @@ NEWS = [
 ]
 if KARIMAP_LIVE:
     NEWS.insert(0, (KARIMAP_DATE, "release", "かりまぷ", "狩猟の地図・記録アプリ「かりまぷ」の iPhone・iPad 版を App Store で公開しました。いる場所が区域の中か外か、銃猟できる時間の残りをひと目で。安全に関わる機能はずっと無料、全部使うなら買い切り ¥800 です。<a href=\"/map/\">かりまぷの紹介 →</a>"))
+if KARIMICHI_LIVE:
+    NEWS.insert(0, (KARIMICHI_DATE, "release", "かりみち", "本の管理と、テーマで読む読書のアプリ「かりみち」の iPhone・iPad 版を App Store で公開しました。ページを撮って指でなぞれば抜き書きに、読んだ道のりは「読書の地図」に。書斎とメモはずっと無料、全部使うなら買い切り ¥800 です。<a href=\"/michi/\">かりみちの紹介 →</a>"))
 TAG_LABEL = {"release": "リリース", "update": "アップデート", "fix": "修正", "info": "お知らせ"}
 
 
@@ -51,7 +53,7 @@ def news_list(items):
 
 
 # ページごとの共有画像（SNS・チャットに貼ったときの絵）。無いページはアプリ紹介の絵
-OG = {"/": "og-top.png", "/hunting/": "og-hunting.png", "/map/": "og-karimap.png"}
+OG = {"/": "og-top.png", "/hunting/": "og-hunting.png", "/map/": "og-karimap.png", "/michi/": "og-karimichi.png"}
 
 
 def phone(name, cls="", alt="", d="hunting"):
@@ -65,6 +67,7 @@ STORES = stores("hunting_hero")
 # iPhone の Safari で、アプリ紹介のページの上に「入手」の帯を出す（Apple の標準機能）
 APP_BANNER = '\n<meta name="apple-itunes-app" content="app-id=6839119812">'
 APP2_BANNER = '\n<meta name="apple-itunes-app" content="app-id=6849407191">'
+APP3_BANNER = '\n<meta name="apple-itunes-app" content="app-id=6852674200">'
 
 
 # CSS を変えたら URL も変わるように（古い見た目が残らないよう、中身の指紋を付ける）
@@ -91,7 +94,7 @@ def layout(title, desc, body, path):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://kurumifactory.com{quote(path)}"><meta property="og:type" content="website">
 <meta property="og:image" content="https://kurumifactory.com/assets/img/{og}"><meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">{APP_BANNER if path.startswith("/hunting/") else (APP2_BANNER if path.startswith("/map/") else "")}
+<meta name="color-scheme" content="light dark">{APP_BANNER if path.startswith("/hunting/") else (APP2_BANNER if path.startswith("/map/") else (APP3_BANNER if path.startswith("/michi/") else ""))}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script src="/assets/theme.js"></script>
@@ -691,6 +694,102 @@ KARIMAP_PAGE = (APP2, "猟場は、あなただけのもの。狩猟者のため
 """)
 if KARIMAP_LIVE:
     PAGES["/map/"] = KARIMAP_PAGE
+
+
+def mi(name, cls="", alt=""):
+    """かりみちの画面（assets/img/karimichi/）"""
+    return phone(name, cls, alt, d="karimichi")
+
+
+# かりみちの紹介ページ（KARIMICHI_LIVE のときだけ出す）
+KARIMICHI_PAGE = (APP3, "読んで終わり、にしない。ページを撮って指でなぞれば抜き書きに。問いに向けて本を読む順に並べ、読んだ道のりは「読書の地図」に。会員登録なし・広告なし・記録は端末の中だけの読書アプリ。", f"""
+<!--BAND-->
+<div class="wrap hero">
+<div class="hero-text">
+<span class="eyebrow"><img src="/assets/img/karimichi-icon.webp" width="44" height="44" alt="">{APP3}｜本の管理と、テーマで読む読書</span>
+<h1>読んで終わり、<br><em>にしない。</em></h1>
+<p class="lead">問いを立てて、本を読む順に並べ、最後に自分の答えを書く読書アプリです。<br>心に残った一節は、ページを撮って指でなぞるだけ。<br>読んだ道のりは、1 枚の「読書の地図」になります。</p>
+{stores("michi_hero", "appstore-michi", play=False)}
+<p class="muted">iPhone・iPad 版を公開しました。</p>
+</div>
+<div class="hero-phones">{mi("map", "back", "読書の地図の画面")}{mi("photo", "front", "撮ったページを指でなぞって一節を選ぶ画面")}</div>
+</div>
+<!--/BAND-->
+
+<h2 class="section-title">できること</h2>
+<div class="features">
+<section class="feature">
+<div><span class="f-kicker">撮って抜き書き・3回まで無料</span>
+<h3>ページを撮って、<br>指でなぞるだけ。</h3>
+<p>残したい一節を指でなぞると、そのまま抜き書きになります。列や行をまたいでも続けて選べます。写ったページ番号も読み取ります。</p>
+<ul><li>縦書きの本も読めます（iOS 26 以降）</li><li>文字の読み取りは端末の中だけ。写真は外に送りません</li></ul></div>
+<div class="f-shot">{mi("photo", "", "撮ったページを指でなぞって一節を選ぶ画面")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">読書の地図</span>
+<h3>読んだ道のりが、<br>1 枚の地図になる。</h3>
+<p>章が区間、本が駅。読んだところまで黄色い線がのびていきます。駅の横には、その本で残した一節。終点は「わたしの答え」です。</p>
+<ul><li>画像にして、写真に保存したり送ったりできます</li></ul></div>
+<div class="f-shot">{mi("map", "", "読書の地図の画面")}</div>
+</section>
+<section class="feature">
+<div><span class="f-kicker">テーマで読む・1つ目は無料</span>
+<h3>問いを立てて、<br>順番に読む。</h3>
+<p>狩猟・登山・ロープワーク・幕末・作家・AI などのシリーズから、すぐに始められます。章ごとのねらいと、次に読む本がひと目で分かります。</p>
+<ul><li>自分でテーマを作ることもできます</li><li>2 つの時代や分野を比べて読む「比べるテーマ」</li></ul></div>
+<div class="f-shot">{mi("theme", "", "テーマの画面。いま読んでいる本と章立て")}</div>
+</section>
+<section class="feature rev">
+<div><span class="f-kicker">書斎・無料</span>
+<h3>背表紙が並ぶ、<br>自分の本棚。</h3>
+<p>読了・読書中・積読・読みたいを、背表紙の色で見分けられます。本はバーコードか、書名・著者名で探して追加します。</p>
+<ul><li>上下巻や全巻ものは、ひと押しでまとめて並べられます</li><li>ほかの読書記録サービスで書き出した CSV を取り込めます</li></ul></div>
+<div class="f-shot">{mi("shelf", "", "背表紙が並ぶ本棚の画面")}</div>
+</section>
+<section class="feature">
+<div><span class="f-kicker">読書の記録・今年の分は無料</span>
+<h3>読んだ量を、<br>グラフで振り返る。</h3>
+<p>今年読んだ冊数とページをグラフで。買い切りなら、過去の年・月・週・全期間、積み上がりの曲線、よく読んだ著者、読み終わりの予測まで見られます。</p></div>
+<div class="f-shot">{mi("stats", "", "読書の記録の画面。月ごとの冊数")}</div>
+</section>
+</div>
+<div class="minis">
+<div class="mini"><span class="ico">📝</span><b>ノートの文字起こし</b><p>手書きのノートを撮ると、文字にしてメモに。撮って抜き書きと合わせて 3 回まで無料。手書きは読み間違えることがあります。</p></div>
+<div class="mini"><span class="ico">💬</span><b>メモ</b><p>心に残った一節と、読んで感じたことを、本に結び付けて残せます。</p></div>
+<div class="mini"><span class="ico">📄</span><b>読書ノートの書き出し</b><p>テーマ 1 つ分のメモと答えを、1 冊の PDF に（買い切り）。</p></div>
+<div class="mini"><span class="ico">💾</span><b>記録の書き出し</b><p>すべての記録をファイルに書き出して、控えを残せます。</p></div>
+</div>
+
+<div class="safe-strip"><b>🔒 会員登録なし・追跡なし・広告なし。</b>本棚・メモ・テーマは端末の中だけに保存し、当方のサーバーには送りません。<a href="/privacy/#karimichi">プライバシーポリシー →</a></div>
+<h2 class="section-title">無料と買い切り</h2>
+<p>本の管理とメモは、ずっと無料です。全部使うなら、買い切り {PRICE}。<b>月額料金（サブスクリプション）や広告はありません。</b></p>
+<table class="compare">
+<thead><tr><th></th><th>無料</th><th>すべて使える（買い切り {PRICE}）</th></tr></thead>
+<tbody>
+<tr><th>書斎（蔵書）・メモ</th><td>使えます</td><td class="paid">使えます</td></tr>
+<tr><th>取り込みと書き出し</th><td>使えます</td><td class="paid">使えます</td></tr>
+<tr><th>撮って抜き書き・ノートの文字起こし</th><td>合わせて3回まで</td><td class="paid">何度でも</td></tr>
+<tr><th>テーマと読書の地図</th><td>テーマ1つまで</td><td class="paid">いくつでも</td></tr>
+<tr><th>読書の記録</th><td>今年の分</td><td class="paid">過去の年・月・週・全期間</td></tr>
+<tr><th>読み終わりの予測・読書ノートの PDF</th><td>—</td><td class="paid">使えます</td></tr>
+</tbody>
+</table>
+<p class="muted">購入は App Store を通して行います。機種変更や再インストールのあとは、アプリの「購入を復元する」で、もう一度お支払いせずに使えます。</p>
+
+<h2 class="section-title">ご注意</h2>
+<p class="muted">本の情報は国立国会図書館サーチと openBD から取得します。ページ数などが載っていない本もあります。表紙はアプリが自動で作ったものを表示します。</p>
+<p class="muted"><a href="/support/#karimichi">よくある質問</a>　<a href="/privacy/#karimichi">プライバシーポリシー</a>　<a href="/terms/">利用規約</a></p>
+
+<h2 class="section-title">かりシリーズ</h2>
+<p>取る（{APP}）、出る（{APP2}）、深める（{APP3}）。狩猟免許の勉強から、猟場の地図、読書まで、ひとつながりに使えます。<a href="/kari/">かりシリーズを見る →</a></p>
+
+<h2 class="section-title">このアプリの更新情報</h2>
+{news_list([n for n in NEWS if n[2] == APP3][:5])}
+<p><a href="/news/">すべての更新情報 →</a></p>
+""")
+if KARIMICHI_LIVE:
+    PAGES["/michi/"] = KARIMICHI_PAGE
+
 
 
 PAGES["/kari/"] = kari_page()  # かりシリーズの親ページ
