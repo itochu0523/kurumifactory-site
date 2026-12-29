@@ -5,6 +5,7 @@
 - 見出し画像: content/note/images/karimichi_header.png
 - ストアのリンクは計測用（/go/appstore-michi・s=note・c=karimichi_release）
 - 投稿は App Store で配信が始まってから
+- **投稿済み: 2026-12-30 05:40** https://note.com/kurumifactory/n/n1a4544d286e7
 
 ---
 
