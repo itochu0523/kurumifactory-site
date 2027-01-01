@@ -150,6 +150,9 @@ def hub_panels():
 
 # note の記事（サイトと相互リンク）。(サンプル名 or 'intro'/'roadmap', 題, URL)
 NOTE_HOME = "https://note.com/kurumifactory"
+# 公式 SNS（フッターに載せる）
+X_HOME = "https://x.com/kurumiafactory"
+INSTAGRAM_HOME = "https://www.instagram.com/kurumi.and.factory/"
 NOTES = [
     ("intro", "狩猟免許の勉強アプリ「かりべん」を作りました", "https://note.com/kurumifactory/n/n50a8c9470c9b"),
     ("roadmap", "【保存版】狩猟免許から猟銃の所持許可・狩猟者登録まで", "https://note.com/kurumifactory/n/n20b8663abfbd"),

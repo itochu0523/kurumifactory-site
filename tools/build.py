@@ -2,7 +2,7 @@
 使い方: python3 tools/build.py  （ページ本文は PAGES を編集）"""
 from pathlib import Path
 
-from lp import NOTE_HOME, cta, stores, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
+from lp import NOTE_HOME, X_HOME, INSTAGRAM_HOME, cta, stores, hub_panels, note_card, note_list, pager, rail, pages as lp_pages
 from urllib.parse import quote
 from taiken import pages as taiken_pages
 from taiken import latest_block as taiken_block
@@ -112,7 +112,7 @@ def layout(title, desc, body, path):
 <main><div class="wrap">
 {body}
 </div></main>
-<footer><div class="wrap"><a href="/kari/">かりシリーズ</a><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/safety/">安心への取り組み</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/legal/">特定商取引法に基づく表記</a><a href="{NOTE_HOME}" target="_blank" rel="noopener">note</a>
+<footer><div class="wrap"><a href="/kari/">かりシリーズ</a><a href="/news/">更新情報</a><a href="/support/">サポート</a><a href="/safety/">安心への取り組み</a><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/legal/">特定商取引法に基づく表記</a><a href="{NOTE_HOME}" target="_blank" rel="noopener">note</a><a href="{X_HOME}" target="_blank" rel="noopener me">X</a><a href="{INSTAGRAM_HOME}" target="_blank" rel="noopener me">Instagram</a>
 <p>&copy; 2026 {BRAND}</p></div></footer>
 </body></html>
 """
