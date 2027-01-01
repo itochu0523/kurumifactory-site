@@ -20,10 +20,10 @@ APPS = [
     dict(key="karimapu", name="かりまぷ", sub="狩猟の地図・記録", icon="karimapu-icon.webp",
          status="live" if KARIMAP_LIVE else "soon", page="/map/" if KARIMAP_LIVE else None,
          platforms="iPhone・iPad" if KARIMAP_LIVE else "", img="karimap", go="appstore-map",
-         shots=[("map", "ここで撃てる？"), ("record", "記録とメモ"), ("memo", "その場のメモ"), ("detail", "記録の詳細"),
+         shots=[("map", "地図と時間"), ("record", "記録とメモ"), ("memo", "その場のメモ"), ("detail", "記録の詳細"),
                 ("route", "ルート"), ("ledger", "実包の帳簿"), ("learn", "見方の講座"), ("plan", "無料と買い切り")],
-         features=["いる場所が区域の中か外かを、画面の上に大きく", "銃猟できる時間の残りと、区域に近づいたときの知らせ",
-                   "電池にやさしい記録と、押すだけのメモ", "GPX・KML のルートと、通る区域", "実包の帳簿を A4 で印刷・PDF",
+         features=["銃猟できる時間の残りを、画面の上に大きく",
+                   "電池にやさしい記録と、押すだけのメモ", "GPX・KML のルートを地図に表示", "実包の帳簿を A4 で印刷・PDF",
                    "ハンターマップの見方の講座（6章18項目）", "地図を保存して、圏外の山でも"],
          price="安全に関わる機能はずっと無料。全部使うなら買い切り ¥800（サブスク・広告なし）"),
 ]
